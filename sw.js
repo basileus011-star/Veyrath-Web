@@ -1,5 +1,5 @@
 const CACHE='veyrath-pwa-2026-11-29-2';
-const SHELL=['./','./index.html','./manifest.webmanifest','./assets/veyrath-icon.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
+const SHELL=['./','./index.html','./manifest.webmanifest','./assets/veyrath-icon.svg','./game/index.icon.png','./game/index.apple-touch-icon.png','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
