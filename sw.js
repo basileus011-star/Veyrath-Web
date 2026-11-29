@@ -1,4 +1,30 @@
-const CACHE='veyrath-shell-v46282263334';const SHELL=['./','./index.html','./manifest.webmanifest','./assets/veyrath-icon.svg'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{const request=event.request;if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;event.respondWith(caches.match(request).then(cached=>cached||fetch(request).then(response=>{if(response.ok&&response.type==='basic'&&new URL(request.url).pathname.includes('/game/')){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}return response;}).catch(()=>cached||(request.mode==='navigate'?caches.match('./index.html'):Response.error()))));});
+const CACHE='veyrath-pwa-2026-11-29-1';
+const SHELL=['./','./index.html','./manifest.webmanifest','./assets/veyrath-icon.svg'];
+self.addEventListener('install',event=>{
+ event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  const cached=await cache.match(request);
+  if(cached)return cached;
+  try{
+   const response=await fetch(request);
+   if(response.ok&&response.type==='basic'){
+    const url=new URL(request.url);
+    if(url.pathname.includes('/game/')||SHELL.some(path=>url.pathname.endsWith(path.replace('./','/')))){
+     await cache.put(request,response.clone());
+    }
+   }
+   return response;
+  }catch(error){
+   if(request.mode==='navigate')return (await cache.match('./index.html'))||Response.error();
+   return Response.error();
+  }
+ })());
+});
