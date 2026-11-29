@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b1c"><meta name="description" content="Veyrath — özgün 3D aksiyon RPG. Tarayıcıda oyna veya ana ekrana yükle.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/veyrath-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/veyrath-icon.svg">
+<title>Veyrath</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#100b1c;color:#f2eaff}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100b1c}body{display:flex;flex-direction:column}.top{height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #35234c;background:#160f25}.brand{font-weight:800;letter-spacing:.16em}.actions{display:flex;gap:8px}button{border:1px solid #76569a;background:#2a1b40;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700}#stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at center,#2a1942,#080611 72%)}iframe{display:block;width:100%;height:100%;border:0;background:#080611}#welcome,#notice{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at center,#2a1942,#080611 75%)}#welcome[hidden],#notice[hidden],iframe[hidden]{display:none}.panel{max-width:560px}.sigil{width:104px;height:104px;margin:0 auto 18px}.panel h1{letter-spacing:.2em;font-size:clamp(2rem,7vw,3.5rem);margin:10px 0}.muted{color:#c4b4d8;line-height:1.65}.hint{font-size:.9rem;color:#a994c2}#play{min-width:190px;margin:20px auto 10px;padding:14px 28px;font-size:1.1rem;letter-spacing:.18em;background:linear-gradient(135deg,#68449a,#39214f);border-color:#c3a2e8}@media(max-width:520px){.top{height:48px;flex-basis:48px;padding:0 10px}.brand{font-size:.88rem}.actions button{padding:7px 9px;font-size:.78rem}}
+</style>
+</head><body>
+<header class="top"><div class="brand">VEYRATH</div><div class="actions"><button id="install" hidden>Ana ekrana ekle</button><button id="fullscreen">Tam ekran</button></div></header>
+<main id="stage"><iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad" allowfullscreen hidden></iframe>
+<section id="welcome"><div class="panel"><img class="sigil" src="./assets/veyrath-icon.svg" alt="Veyrath simgesi"><h1>VEY RATH</h1><p class="hint">AGE OF LEGENDS</p><p class="muted">Kendi efsaneni başlat.</p><button id="play">PLAY</button><p class="hint">Tarayıcıda oyna veya Android ana ekranına yükle.</p></div></section>
+<section id="notice" hidden><div class="panel"><img class="sigil" src="./assets/veyrath-icon.svg" alt="Veyrath simgesi"><h1>VEY RATH</h1><p class="muted">Oynanabilir web sürümü henüz dışa aktarılmadı. Godot Web export çıktısı <code>game/index.html</code> konumuna eklendiğinde PLAY düğmesi oyunu burada başlatacak.</p><p class="hint">Site arayüzü hazır; gerçek oyun derlemesi ayrı bir adımdır.</p><button id="back">GERİ DÖN</button></div></section></main>
+<script>
+const frame=document.querySelector('#game'),welcome=document.querySelector('#welcome'),notice=document.querySelector('#notice');
+document.querySelector('#play').addEventListener('click',async()=>{const play=document.querySelector('#play');play.disabled=true;play.textContent='YÜKLENİYOR…';try{const response=await fetch('./game/index.html',{method:'HEAD',cache:'no-store'});if(!response.ok)throw Error('export missing');frame.src='./game/index.html';frame.hidden=false;welcome.hidden=true;notice.hidden=true;}catch(_){welcome.hidden=true;notice.hidden=false;}finally{play.disabled=false;play.textContent='PLAY';}});
+document.querySelector('#back').addEventListener('click',()=>{notice.hidden=true;welcome.hidden=false;});
+document.querySelector('#fullscreen').addEventListener('click',async()=>{const target=document.querySelector('#stage');if(!document.fullscreenElement)await target.requestFullscreen?.();else await document.exitFullscreen?.();});
+let installPrompt;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;document.querySelector('#install').hidden=false;});
+document.querySelector('#install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.querySelector('#install').hidden=true;});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+</script></body></html>
