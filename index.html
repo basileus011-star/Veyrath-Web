@@ -135,6 +135,25 @@ button:focus-visible{outline-color:#e4bd83}
 @media(max-width:430px){.brand img{width:34px;height:34px}.brand{gap:8px}}
 @media(prefers-reduced-motion:reduce){.loading-mark{animation:none}}
 
+/* Animated loading atmosphere: drifting steppe mist, moon halo and rune ring */
+.game-loading{isolation:isolate;overflow:hidden}
+.game-loading:before{content:"";position:absolute;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 34%,#d7c18a24 0%,transparent 23%),radial-gradient(ellipse at 18% 72%,#a7a9b522 0%,transparent 32%),radial-gradient(ellipse at 82% 68%,#9c343426 0%,transparent 30%),linear-gradient(112deg,transparent 28%,#d9d2c00b 46%,transparent 63%);filter:blur(16px);animation:steppe-mist 16s ease-in-out infinite alternate}
+.game-loading:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(78vw,560px);aspect-ratio:1;border:1px solid #d5b77b20;border-radius:50%;box-shadow:0 0 0 18px #d5b77b08,0 0 0 42px #d5b77b06,inset 0 0 50px #d5b77b0b;animation:rune-turn 90s linear infinite}
+.loading-card{position:relative;overflow:hidden}
+.loading-card:before{content:"";position:absolute;left:-35%;right:-35%;top:0;height:1px;background:linear-gradient(90deg,transparent,#d8bb82aa,transparent);animation:banner-glint 5s ease-in-out infinite}
+.loading-kicker{text-shadow:0 0 18px #d7b27c55}
+.loading-subtitle{animation:breath-glow 3.8s ease-in-out infinite}
+.loading-track{position:relative;box-shadow:0 0 20px #0008}
+.loading-track:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff5,transparent);transform:translateX(-100%);animation:track-shimmer 3.2s ease-in-out infinite}
+#loading-progress{position:relative;z-index:1}
+@keyframes steppe-mist{0%{transform:translate3d(-3%,2%,0) scale(1);opacity:.55}50%{opacity:1}100%{transform:translate3d(3%,-2%,0) scale(1.08);opacity:.7}}
+@keyframes rune-turn{to{transform:rotate(360deg)}}
+@keyframes banner-glint{0%,100%{transform:translateX(-35%);opacity:.25}50%{transform:translateX(35%);opacity:1}}
+@keyframes breath-glow{0%,100%{opacity:.72;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 16px #d7b27c66}}
+@keyframes track-shimmer{0%,65%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.game-loading:before,.game-loading:after,.loading-card:before,.loading-subtitle,.loading-track:after{animation:none!important}}
+
+
 </style>
 </head>
 <body>
