@@ -106,7 +106,7 @@ html:fullscreen #game{position:absolute;inset:0;width:100%;height:100%}
 html:fullscreen #game-loading{position:absolute;inset:0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-/* Loading screen: artwork only, no logo tile or frosted panel. */
+\n#game-loading .loading-title{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,7vw,3.4rem);font-weight:500;line-height:1;letter-spacing:.24em;text-indent:.24em;color:#e3c18d;text-shadow:0 4px 24px #000,0 0 42px #000b;margin-bottom:8px}\n/* Loading screen: artwork only, no logo tile or frosted panel. */
 #game-loading .loading-card{
  display:contents!important;
  background:transparent!important;
@@ -135,7 +135,7 @@ html:fullscreen #game-loading{position:absolute;inset:0}
 </header>
 <main id="stage">
  <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
-<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></section>
+<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-title">VEY RATH</div><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></section>
  <section id="welcome">
   <div class="hero">
    <div class="hero-copy">
