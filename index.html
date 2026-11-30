@@ -224,6 +224,42 @@ button:focus-visible{outline-color:#e4bd83}
 #game-loading .loading-mark{content:normal!important;display:block!important;object-fit:contain!important;}
 #game-loading.game-loading{background:linear-gradient(0deg,#07090fcf 0%,#07090f30 58%,#07090f40 100%),url("./assets/1796033156062.jpg") center/cover no-repeat!important;}
 #welcome{background:linear-gradient(90deg,#080a11dc 0%,#080a1180 42%,#080a1122 100%),linear-gradient(0deg,#080a11a8,transparent 58%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat!important;}
+
+/* Loading screen refinement: artwork leads, compact progress, no duplicate site logo. */
+#game-loading.game-loading{
+ background:url("./assets/1796033156062.jpg") center center/cover no-repeat!important;
+}
+#game-loading.game-loading:after{display:none!important}
+#game-loading .loading-card{
+ width:min(340px,78vw)!important;
+ padding:14px 18px 12px!important;
+ gap:7px!important;
+ border:0!important;
+ background:linear-gradient(180deg,#090b1080,#090b10a8)!important;
+ box-shadow:0 8px 28px #0005!important;
+ backdrop-filter:blur(2px)!important;
+}
+#game-loading .loading-mark{display:none!important}
+#game-loading .loading-kicker{font-size:.58rem!important;letter-spacing:.3em!important}
+#game-loading .loading-subtitle{font-size:.78rem!important;letter-spacing:.18em!important}
+#game-loading .loading-track{
+ width:min(190px,58vw)!important;
+ height:3px!important;
+ margin-top:3px!important;
+ border:0!important;
+ border-radius:99px!important;
+ background:#ffffff35!important;
+ box-shadow:none!important;
+}
+#game-loading #loading-progress{border-radius:99px!important}
+#game-loading #loading-status{font-size:.68rem!important;min-height:16px!important}
+#game-loading #loading-percent{font-size:.58rem!important}
+#game-loading #loading-retry{padding:8px 13px!important;font-size:.68rem!important}
+@media(max-width:600px){
+ #game-loading.game-loading{background-position:center center!important}
+ #game-loading .loading-card{width:min(290px,78vw)!important;padding:11px 14px 9px!important;gap:6px!important}
+ #game-loading .loading-track{width:min(160px,54vw)!important}
+}
 </style>
 </head>
 <body>
