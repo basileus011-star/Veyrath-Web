@@ -55,7 +55,7 @@ h1 span{display:block;color:#c9a878;font-size:.44em;letter-spacing:.36em;margin-
 .footer{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-top:1px solid #a87d4c44;background:#08090e;color:#9b8a80;font-size:.66rem;letter-spacing:.12em}
 .game-loading{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:8px;overflow:hidden;padding:18px;text-align:center;background:#08090e url("./assets/1796033156062.jpg") center/cover no-repeat}
 .game-loading:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07090f70 0%,#07090f08 55%,#07090f12 100%);pointer-events:none}
-.loading-title-art{display:block;position:relative;z-index:2;width:min(96vw,1100px);height:clamp(115px,23vw,210px);object-fit:cover;object-position:center 53%;filter:drop-shadow(0 8px 18px #000d);margin:0 auto 2px}
+.loading-title-art{display:block;position:relative;z-index:2;width:min(96vw,1100px);height:auto;max-height:42vh;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 18px #000d);margin:0 auto 2px}
 .loading-kicker,.loading-subtitle,.loading-track,#loading-status,#loading-percent,#loading-retry{position:relative;z-index:2}
 .loading-kicker{font-size:.68rem;letter-spacing:.3em;color:#e3c18e;font-weight:800;text-shadow:0 2px 8px #000}
 .loading-subtitle{font-family:Georgia,serif;font-size:.9rem;letter-spacing:.18em;color:#fff0d6;text-shadow:0 2px 8px #000}
@@ -101,7 +101,7 @@ html:fullscreen #fullscreen-exit{display:block}
  .nav button:first-child{display:none}
  #install{max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .footer span:last-child{display:none}
- .loading-title-art{width:98vw;height:clamp(105px,29vw,150px);object-position:center 53%}
+ .loading-title-art{width:98vw;height:auto;max-height:34vh;object-fit:contain;object-position:center}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
