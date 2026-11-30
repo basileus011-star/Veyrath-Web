@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b13">
+<meta name="theme-color" content="#090b0e">
 <meta name="description" content="Veyrath — Türk mitolojisinden ilham alan özgün 3D aksiyon RPG. Bozkırın yemini seni çağırıyor.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,12 +23,14 @@ button:focus-visible{outline:2px solid #ead3a6;outline-offset:3px}
 button:disabled{opacity:.55;cursor:wait}
 .top{height:68px;flex:0 0 68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,58px);border-bottom:1px solid #ffffff17;background:#080a11e8;z-index:2}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#eee8dd;font-weight:900;letter-spacing:.28em;font-size:1rem}
-.brand img{width:32px;height:32px}
+.brand img{width:38px;height:38px;filter:drop-shadow(0 0 12px #c5a77b55)}
 .nav{display:flex;align-items:center;gap:10px}
 .nav button{font-size:.72rem;padding:10px 13px;background:#15151c;border-color:#54483b}
 #install{border-color:#9c8058;color:#e5d2af}
 #stage{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:#080a11}
-#game{display:block;width:100%;height:100%;border:0;background:#080a11}
+#game{display:block;width:100%;height:100%;border:0;background:#090b0e}
+#game-loading[hidden]{display:none}.game-loading{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#24221d 0%,#111318 48%,#07090c 100%);text-align:center}
+.loading-card{width:min(420px,100%);display:grid;justify-items:center;gap:13px}.loading-mark{width:88px;height:88px;filter:drop-shadow(0 0 22px #c5a77b55);animation:seal-float 3.6s ease-in-out infinite}.loading-kicker{font-size:.65rem;letter-spacing:.34em;color:var(--gold);font-weight:800}.loading-title{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.2em;color:#f0e5ce}.loading-subtitle{font-size:.68rem;letter-spacing:.22em;color:#a89a80}.loading-track{width:min(330px,90%);height:5px;border:1px solid #6f5b3e;background:#393329;overflow:hidden;margin-top:8px}#loading-progress{display:block;width:0;height:100%;background:linear-gradient(90deg,#80603b,#e2c99a);box-shadow:0 0 16px #c5a77b88;transition:width .18s ease}#loading-status{color:#c6bdad;font-size:.8rem;min-height:20px}#loading-percent{color:#9e9078;font-size:.65rem;letter-spacing:.2em}#loading-retry{margin-top:8px}@keyframes seal-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 #game[hidden],#welcome[hidden],#install-help[hidden],#controls-help[hidden]{display:none}
 #welcome{position:absolute;inset:0;display:grid;align-items:center;padding:clamp(22px,5vw,76px);background:linear-gradient(90deg,#080a11f5 0%,#080a11d9 40%,#080a1180 76%,#080a1166 100%),linear-gradient(0deg,#080a11d9,transparent 55%),url("./assets/veyrath-menu-backdrop.svg") center/cover no-repeat}
 .hero{width:min(1200px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.72fr);align-items:center;gap:clamp(26px,5vw,82px)}
@@ -97,6 +99,7 @@ h1 span{display:block;color:#d4c2a2;font-size:.44em;letter-spacing:.36em;margin-
 </header>
 <main id="stage">
  <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
+<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><img class="loading-mark" src="./assets/veyrath-icon.svg" alt="Veyrath mührü"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
  <section id="welcome">
   <div class="hero">
    <div class="hero-copy">
@@ -132,12 +135,19 @@ h1 span{display:block;color:#d4c2a2;font-size:.44em;letter-spacing:.36em;margin-
 <script>
 const frame=document.querySelector('#game');
 const welcome=document.querySelector('#welcome');
+const gameLoading=document.querySelector('#game-loading');
+const loadingProgress=document.querySelector('#loading-progress');
+const loadingStatus=document.querySelector('#loading-status');
+const loadingPercent=document.querySelector('#loading-percent');
+const loadingRetry=document.querySelector('#loading-retry');
 const installButton=document.querySelector('#install');
 const installHelp=document.querySelector('#install-help');
 const controlsHelp=document.querySelector('#controls-help');
 const installSteps=document.querySelector('#install-steps');
 const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 let installPrompt=null;
+window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||event.origin!==location.origin)return;const data=event.data||{};if(data.type==='veyrath:progress'){if(typeof data.value==='number'){loadingProgress.style.width=data.value+'%';loadingPercent.textContent=data.value+'%';}loadingStatus.textContent='DÜNYA HAZIRLANIYOR';}else if(data.type==='veyrath:ready'){loadingProgress.style.width='100%';loadingPercent.textContent='100%';loadingStatus.textContent='YOLCULUK BAŞLIYOR';gameLoading.hidden=true;}else if(data.type==='veyrath:error'){loadingStatus.textContent='YÜKLEME TAMAMLANAMADI';loadingPercent.textContent='';loadingRetry.hidden=false;}});
+loadingRetry.addEventListener('click',()=>{loadingRetry.hidden=true;loadingProgress.style.width='0';loadingPercent.textContent='0%';loadingStatus.textContent='Yeniden deneniyor…';frame.hidden=false;welcome.hidden=true;frame.src='./game/index.html';});
 function showInstallGuide(){
  const ua=navigator.userAgent;let steps;
  if(/iPhone|iPad|iPod/i.test(ua))steps=['Safari’de bu sayfayı aç.','Paylaş simgesine dokun.','“Ana Ekrana Ekle” seçeneğini seç ve eklemeyi onayla.'];
@@ -154,9 +164,9 @@ document.querySelector('#close-controls').addEventListener('click',()=>controlsH
 document.querySelector('#controls').addEventListener('click',()=>controlsHelp.hidden=false);
 for(const dialog of [installHelp,controlsHelp])dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.hidden=true;});
 document.querySelector('#play').addEventListener('click',async()=>{
- const button=document.querySelector('#play');button.disabled=true;button.textContent='DÜNYA UYANIYOR…';
- try{const response=await fetch('./game/index.html',{method:'HEAD',cache:'no-store'});if(!response.ok)throw Error('export missing');frame.src='./game/index.html';frame.hidden=false;welcome.hidden=true;document.querySelector('.footer').hidden=true;}
- catch(_){button.disabled=false;button.textContent='YOLCULUĞA BAŞLA';document.querySelector('.sublead').textContent='Oyun dosyalarına şu anda ulaşılamıyor. Bağlantını kontrol edip yeniden dene.';}
+ const button=document.querySelector('#play');button.disabled=true;button.textContent='DÜNYA UYANIYOR…';loadingRetry.hidden=true;loadingProgress.style.width='0';loadingPercent.textContent='0%';loadingStatus.textContent='Rünler ve yollar hazırlanıyor…';
+ try{const response=await fetch('./game/index.html',{method:'HEAD',cache:'no-store'});if(!response.ok)throw Error('export missing');frame.src='./game/index.html';frame.hidden=false;gameLoading.hidden=false;welcome.hidden=true;document.querySelector('.footer').hidden=true;}
+ catch(_){button.disabled=false;button.textContent='YOLCULUĞA BAŞLA';frame.hidden=false;welcome.hidden=true;document.querySelector('.footer').hidden=true;gameLoading.hidden=false;loadingStatus.textContent='Oyun dosyalarına ulaşılamıyor.';loadingRetry.hidden=false;}
 });
 document.querySelector('#fullscreen').addEventListener('click',async()=>{const target=document.querySelector('#stage');try{if(!document.fullscreenElement){await target.requestFullscreen?.();try{await screen.orientation?.lock?.('landscape');}catch(_){}}else await document.exitFullscreen?.();}catch(_){}});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Veyrath çevrimdışı desteği:',error)));
