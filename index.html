@@ -13,23 +13,23 @@
 <link rel="apple-touch-icon" href="./assets/1796033142210.jpg">
 <title>Veyrath — Bozkırın Yeminleri</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#080a11;color:#f1eee8;--gold:#c9a878;--muted:#c5bdba}
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b090a;color:#eee3d0;--gold:#b99766;--gold-bright:#dfc18d;--muted:#b9aa92;--stone:#15120f;--ember:#71342d}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;min-height:0;overflow:hidden;background:#080a11}
+html,body{margin:0;width:100%;height:100%;min-height:0;overflow:hidden;background:#0b090a}
 body{height:100dvh;display:grid;grid-template-rows:68px minmax(0,1fr) 40px}
-button{font:inherit;cursor:pointer;color:inherit;border:1px solid #8e785b;background:#211e22;border-radius:4px;padding:12px 16px;letter-spacing:.08em;font-weight:700}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #66543d;background:#201b16;border-radius:5px;padding:12px 16px;letter-spacing:.08em;font-weight:700;transition:background .16s ease,border-color .16s ease,transform .16s ease}button:hover:not(:disabled){background:#34291f;border-color:#dfc18d}button:active:not(:disabled){background:#15120f;transform:translateY(1px)}
 button:focus-visible{outline:2px solid #ead3a6;outline-offset:3px}
 button:disabled{opacity:.55;cursor:wait}
-.top{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-bottom:1px solid #a87d4c55;background:#090a0ff5;z-index:2}
+.top{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-bottom:1px solid #a87d4c55;background:#0d0c0bf5;z-index:2}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;width:clamp(104px,14vw,156px);height:46px;object-fit:contain;filter:drop-shadow(0 3px 12px #000b)}
 .nav{display:flex;align-items:center;gap:8px}
-.nav button{font-size:.68rem;padding:10px 12px;background:#17131a;border-color:#78583f;color:#e5d4b8}
+.nav button{font-size:.68rem;padding:10px 12px;background:#201b16;border-color:#66543d;color:#eee3d0}
 #install{border-color:#a47b4e;color:#ead4ac}
-#stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#08090e}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#0b090a}
 #game{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#090b0e}
 #game[hidden],#welcome[hidden],#game-loading[hidden],#install-help[hidden],#controls-help[hidden]{display:none}
-#welcome{position:absolute;inset:0;overflow:auto;display:grid;align-items:center;padding:clamp(22px,5vw,76px);background:linear-gradient(90deg,#080a11dc 0%,#080a1180 42%,#080a1122 100%),linear-gradient(0deg,#080a11b8,transparent 58%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat}
+#welcome{position:absolute;inset:0;overflow:auto;display:grid;align-items:center;padding:clamp(22px,5vw,76px);background:linear-gradient(90deg,#0b090ae8 0%,#0b090a88 42%,#0b090a22 100%),linear-gradient(0deg,#0b090ac4,transparent 58%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat}
 .hero{width:min(1200px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.72fr);align-items:center;gap:clamp(26px,5vw,82px)}
 .kicker{display:flex;align-items:center;gap:12px;color:#d1ad78;font-size:.72rem;letter-spacing:.28em;font-weight:800;text-transform:uppercase}
 .kicker:before{content:"";width:38px;height:1px;background:#b88a58}
@@ -38,23 +38,23 @@ h1 span{display:block;color:#c9a878;font-size:.44em;letter-spacing:.36em;margin-
 .lead{max-width:570px;color:#e2d7ca;font-family:Georgia,serif;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.65;text-shadow:0 2px 12px #000}
 .sublead{max-width:520px;color:#c0b7b3;line-height:1.7;font-size:.92rem;text-shadow:0 2px 10px #000}
 .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
-#play{min-width:205px;padding:16px 25px;background:linear-gradient(135deg,#9b3432,#542027);border-color:#d0a56f;color:#fff7e8;box-shadow:0 12px 36px #0008;letter-spacing:.18em}
+#play{min-width:205px;padding:16px 25px;background:linear-gradient(135deg,#8b4438,#51241f);border-color:#dfc18d;color:#fff7e8;box-shadow:0 12px 36px #0008;letter-spacing:.18em}#play:hover:not(:disabled){background:linear-gradient(135deg,#a05243,#6b2e2a);box-shadow:0 16px 42px #000b}
 .hint{color:#c0b7b3;font-size:.78rem;line-height:1.6;margin-top:16px}
-.realm-card{border:1px solid #b78d5a77;background:linear-gradient(145deg,#100f15e8,#171116ed);box-shadow:0 24px 80px #000b;padding:26px;backdrop-filter:blur(10px);position:relative}
-.realm-card:before,.realm-card:after{content:"";position:absolute;width:24px;height:24px;border-color:#d0a56f;border-style:solid;opacity:.65}
+.realm-card{border:1px solid #b9976677;background:linear-gradient(145deg,#15120fee,#201a15ed);box-shadow:0 24px 80px #000b;padding:26px;backdrop-filter:blur(10px);position:relative}
+.realm-card:before,.realm-card:after{content:"";position:absolute;width:24px;height:24px;border-color:#dfc18d;border-style:solid;opacity:.65}
 .realm-card:before{top:9px;left:9px;border-width:1px 0 0 1px}
 .realm-card:after{right:9px;bottom:9px;border-width:0 1px 1px 0}
 .card-kicker{color:#d3ad79;font-size:.68rem;letter-spacing:.24em;font-weight:800}
 .realm-card h2{font-family:Georgia,serif;font-size:1.7rem;font-weight:500;margin:10px 0 20px}
 .class-list{display:grid}
 .class-row{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #ffffff20}
-.class-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #956c4d;color:#e0c49b;font-size:1.25rem}
+.class-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #8e785b;color:#dfc18d;font-size:1.25rem}
 .class-name{font-family:Georgia,serif;font-size:1.1rem;color:#f0e5d8}
 .class-loadout{font-size:.72rem;letter-spacing:.13em;color:#c0adb0;margin-top:4px}
 .card-foot{border-top:1px solid #ffffff20;margin-top:10px;padding-top:18px;color:#d3ad79;font-size:.7rem;letter-spacing:.2em;text-align:center}
-.footer{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-top:1px solid #a87d4c44;background:#08090e;color:#9b8a80;font-size:.66rem;letter-spacing:.12em}
-.game-loading{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:8px;overflow:hidden;padding:18px;text-align:center;background:#08090e url("./assets/1796033156062.jpg") center/cover no-repeat}
-.game-loading:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07090f70 0%,#07090f08 55%,#07090f12 100%);pointer-events:none}
+.footer{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-top:1px solid #a87d4c44;background:#0b090a;color:#b9aa92;font-size:.66rem;letter-spacing:.12em}
+.game-loading{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:8px;overflow:hidden;padding:18px;text-align:center;background:#0b090a url("./assets/1796033156062.jpg") center/cover no-repeat}
+.game-loading:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b090a88 0%,#0b090a08 55%,#0b090a12 100%);pointer-events:none}
 .loading-title-art{display:block;position:relative;z-index:2;width:min(96vw,1100px);height:auto;max-height:42vh;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 18px #000d);margin:0 auto 2px}
 .loading-kicker,.loading-subtitle,.loading-track,#loading-status,#loading-percent,#loading-retry{position:relative;z-index:2}
 .loading-kicker{font-size:.68rem;letter-spacing:.3em;color:#e3c18e;font-weight:800;text-shadow:0 2px 8px #000}
@@ -64,14 +64,14 @@ h1 span{display:block;color:#c9a878;font-size:.44em;letter-spacing:.36em;margin-
 #loading-status{color:#fff3df;font-size:.76rem;min-height:18px;text-shadow:0 2px 8px #000}
 #loading-percent{color:#f0d19d;font-size:.66rem;text-shadow:0 2px 8px #000}
 #loading-retry{padding:8px 13px;font-size:.68rem}
-.dialog{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#05060bdc;backdrop-filter:blur(9px)}
-.dialog-card{width:min(100%,480px);max-height:90%;overflow:auto;padding:26px;border:1px solid #796247;background:#11131c;box-shadow:0 24px 80px #000b}
+.dialog{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#050403dc;backdrop-filter:blur(9px)}
+.dialog-card{width:min(100%,480px);max-height:90%;overflow:auto;padding:26px;border:1px solid #b99766;background:#15120f;box-shadow:0 24px 80px #000b}
 .dialog-card h2{font-family:Georgia,serif;font-weight:500;font-size:1.6rem;margin:0 0 10px}
 .dialog-card p,.dialog-card li{color:var(--muted);line-height:1.7}
 .dialog-card ol{padding-left:22px}
 .dialog-card li{margin:7px 0}
 .dialog-card button{width:100%;margin-top:12px}
-#fullscreen-exit{display:none;position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);padding:10px 12px;background:#090a0fd9;border:1px solid #a47b4e;color:#ead4ac;font-size:.7rem}
+#fullscreen-exit{display:none;position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);padding:10px 12px;background:#0d0c0bf0;border:1px solid #b99766;color:#dfc18d;font-size:.7rem}
 html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}
 html:fullscreen body{position:fixed;inset:0;margin:0;display:block}
 html:fullscreen .top,html:fullscreen .footer{display:none!important}
@@ -85,7 +85,7 @@ html:fullscreen #fullscreen-exit{display:block}
  .brand img{width:104px;height:40px}
  .nav{gap:5px}
  .nav button{font-size:.58rem;padding:8px 8px;letter-spacing:.03em}
- #welcome{padding:20px 16px;align-items:start;background:linear-gradient(180deg,#07090f35 0%,#07090fb8 46%,#07090ff0 100%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center top/100% auto no-repeat,#08090e}
+ #welcome{padding:20px 16px;align-items:start;background:linear-gradient(180deg,#0b090a35 0%,#0b090ab8 46%,#0b090af0 100%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center top/100% auto no-repeat,#08090e}
  .hero{grid-template-columns:1fr;gap:16px;max-width:600px}
  .hero-copy{padding-top:clamp(150px,27vh,240px)}
  h1{font-size:clamp(2.7rem,12vw,4.7rem);margin:14px 0}
