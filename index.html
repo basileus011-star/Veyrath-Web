@@ -98,12 +98,14 @@ h1 span{display:block;color:#c9a878;font-size:.44em;letter-spacing:.36em;margin-
  .loading-mark{width:min(220px,68vw);max-height:82px}
  .loading-track{width:min(160px,54vw)}
 }
-html:fullscreen,html:fullscreen body{width:100%;height:100%;min-height:0}
-html:fullscreen body{display:block;overflow:hidden}
+html:fullscreen{width:100%;height:100%;overflow:hidden}
+html:fullscreen body{position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-height:0;margin:0;display:block;overflow:hidden}
 html:fullscreen .top,html:fullscreen .footer{display:none!important}
-html:fullscreen #stage{position:absolute;inset:0;width:100vw;height:100%;height:100dvh;min-height:0}
-html:fullscreen #game{position:absolute;inset:0;width:100%;height:100%}
-html:fullscreen #game-loading{position:absolute;inset:0}
+html:fullscreen #stage{position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-width:0;min-height:0;margin:0;padding:0;overflow:hidden}
+html:fullscreen #game{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;border:0}
+html:fullscreen #game-loading{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden}
+#fullscreen-exit{display:none;position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);padding:10px 12px;background:#090a0fd9;border:1px solid #a47b4e;color:#ead4ac;font-size:.7rem}
+html:fullscreen #fullscreen-exit{display:block}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 \n#game-loading .loading-title-art{
@@ -152,7 +154,7 @@ html:fullscreen #game-loading{position:absolute;inset:0}
  </nav>
 </header>
 <main id="stage">
- <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
+ <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe><button id="fullscreen-exit" type="button">TAM EKRANDAN ÇIK</button>
 <section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><img class="loading-title-art" src="./assets/1000035656.png" alt="Veyrath yükleme ekranı arması"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></section>
  <section id="welcome">
   <div class="hero">
@@ -223,16 +225,17 @@ document.querySelector('#play').addEventListener('click',async()=>{
  catch(_){button.disabled=false;button.textContent='YOLCULUĞA BAŞLA';frame.hidden=false;welcome.hidden=true;document.querySelector('.footer').hidden=true;gameLoading.hidden=false;loadingStatus.textContent='Oyun dosyalarına ulaşılamıyor.';loadingRetry.hidden=false;}
 });
 const fullscreenButton=document.querySelector('#fullscreen');
-fullscreenButton.addEventListener('click',async()=>{
+async function toggleVeyrathFullscreen(){
  try{
   if(!document.fullscreenElement){
    const root=document.documentElement;
    if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
    else if(frame.requestFullscreen)await frame.requestFullscreen();
-   try{await screen.orientation?.lock?.('landscape');}catch(_){}
-  }else await document.exitFullscreen();
+  }else if(document.exitFullscreen)await document.exitFullscreen();
  }catch(error){console.warn('Tam ekran açılamadı:',error);}
-});
+}
+fullscreenButton.addEventListener('click',toggleVeyrathFullscreen);
+document.querySelector('#fullscreen-exit').addEventListener('click',toggleVeyrathFullscreen);
 document.addEventListener('fullscreenchange',()=>{
  const active=!!document.fullscreenElement;
  fullscreenButton.textContent=active?'TAM EKRANDAN ÇIK':'TAM EKRAN';
