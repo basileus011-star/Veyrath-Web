@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/veyrath-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./assets/veyrath-mark.svg">
+<link rel="icon" href="./file_00000000d2f88246873d6d789e0c3df8.png" type="image/png">
+<link rel="apple-touch-icon" href="./file_00000000d2f88246873d6d789e0c3df8.png">
 <title>Veyrath — Bozkırın Yeminleri</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#080a11;color:#f1eee8;--gold:#c5a77b;--muted:#b7b2c0;--line:#62513e}
@@ -186,11 +186,28 @@ button:focus-visible{outline-color:#e4bd83}
  #game-loading .loading-subtitle{font-size:.75rem;letter-spacing:.2em}
 }
 
+
+/* Exact user-provided Veyrath artwork — no substitute marks or backgrounds */
+.brand{gap:0;letter-spacing:0}
+.brand img{content:none!important;width:clamp(104px,14vw,156px);height:46px;object-fit:contain;filter:drop-shadow(0 3px 12px #000b)}
+.brand span{display:none}
+#welcome{background:linear-gradient(90deg,#080a11e8 0%,#080a11a8 42%,#080a1140 100%),linear-gradient(0deg,#080a11b8,transparent 58%),url("./file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat!important}
+#game-loading.game-loading{background:linear-gradient(0deg,#07090fdf 0%,#07090f45 58%,#07090f55 100%),url("./file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat!important}
+#game-loading.game-loading:before{display:none}
+#game-loading.game-loading:after{border-color:#d5b77b35;box-shadow:0 0 0 18px #d5b77b0b,0 0 0 48px #d5b77b08,inset 0 0 100px #d5b77b12}
+#game-loading .loading-card{width:min(520px,100%);padding:18px 22px;gap:12px;border:1px solid #c09a6b80;background:#090b10a8;box-shadow:0 18px 70px #0009;backdrop-filter:blur(7px)}
+#game-loading .loading-mark,#game-loading .loading-title{display:none!important}
+@media(max-width:820px){
+ #welcome{background:linear-gradient(180deg,#07090f55 0%,#07090fbb 50%,#07090ff2 100%),url("./file_00000000d2f88246873d6d789e0c3df8.png") center 24%/cover no-repeat!important}
+ .brand img{width:112px;height:40px}
+ #game-loading.game-loading{background:linear-gradient(0deg,#07090fe8 0%,#07090f5c 68%,#07090f55 100%),url("./file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat!important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
- <a class="brand" href="./" aria-label="Veyrath ana sayfa"><img src="./assets/veyrath-mark.svg" alt="Veyrath bozkurt arması"><span>VEY RATH</span></a>
+ <a class="brand" href="./" aria-label="Veyrath ana sayfa"><img src="./file_00000000d2f88246873d6d789e0c3df8.png" alt="Veyrath logosu"></a>
  <nav class="nav" aria-label="Ana menü">
   <button id="controls" type="button">KONTROLLER</button>
   <button id="install" type="button">ANA EKRANA EKLE</button>
@@ -199,7 +216,7 @@ button:focus-visible{outline-color:#e4bd83}
 </header>
 <main id="stage">
  <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
-<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><img class="loading-mark" src="./assets/veyrath-logo.jpg" alt="Veyrath: kızıl ay altında bozkurt ve bozkır savaşçısı"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
+<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><img class="loading-mark" src="./file_00000000d2f88246873d6d789e0c3df8.png" alt="Veyrath logosu"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
  <section id="welcome">
   <div class="hero">
    <div class="hero-copy">
