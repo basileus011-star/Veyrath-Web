@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08090e"/><stop offset=".52" stop-color="#242027"/><stop offset="1" stop-color="#090b10"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#f0e2c2"/><stop offset=".68" stop-color="#b99b6d"/><stop offset="1" stop-color="#8d6949" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff1d2"/><stop offset=".42" stop-color="#b7a58d"/><stop offset="1" stop-color="#66564a"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#a43d35"/><stop offset="1" stop-color="#350f17"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1800" height="1000" fill="url(#sky)"/>
+<circle cx="900" cy="270" r="290" fill="url(#moon)" opacity=".8"/>
+<circle cx="900" cy="270" r="165" fill="none" stroke="#d7bb8d" stroke-width="5" opacity=".34"/>
+<circle cx="900" cy="270" r="188" fill="none" stroke="#b48b5e" stroke-width="2" stroke-dasharray="4 20" opacity=".7"/>
+<path d="M0 620 180 470 340 560 520 365 700 585 900 390 1080 575 1270 355 1450 565 1640 415 1800 520V1000H0Z" fill="#25252b"/>
+<path d="m0 730 220-150 170 120 210-170 190 190 200-165 200 170 210-190 210 175 190-145V1000H0Z" fill="#15171e"/>
+<path d="M0 825Q240 700 470 820T900 790T1350 800T1800 770V1000H0Z" fill="#090b10"/>
+<g opacity=".95" fill="none" stroke="#a78359" stroke-width="5"><path d="M140 230V70l40 45 40-45v160M1580 230V70l40 45 40-45v160"/><path d="M140 70 180 35 220 70M1580 70l40-35 40 35"/></g>
+<path d="M0 185Q160 90 300 180L330 260Q170 210 40 330Z" fill="url(#red)" opacity=".7"/>
+<path d="M1800 185Q1640 90 1500 180L1470 260Q1630 210 1760 330Z" fill="url(#red)" opacity=".7"/>
+<!-- wolf crest -->
+<g transform="translate(900 230)" filter="url(#glow)">
+ <path d="M-170-90-225-185-130-142-72-195-28-126 30-126 84-195 130-142 225-185 170-90 150 8 98 85 0 125-98 85-150 8Z" fill="#16171c" stroke="url(#metal)" stroke-width="9"/>
+ <path d="M-138-95-96-70-65-5-8 22-38 70-105 38-142-8Z" fill="#b9a78d" opacity=".9"/>
+ <path d="M138-95 96-70 65-5 8 22 38 70 105 38 142-8Z" fill="#b9a78d" opacity=".9"/>
+ <path d="M-100-20-48 0-22 40-70 34Z M100-20 48 0 22 40 70 34Z" fill="#080a0f"/>
+ <path d="M-30 52 0 83 30 52 0 38Z" fill="#9d352e"/>
+ <path d="M-65-112 0-160 65-112 0-72Z" fill="#d2bd98" stroke="#5d4a3a" stroke-width="6"/>
+ <path d="M0-200V-120M-25-176 0-205 25-176" fill="none" stroke="#d8bd8c" stroke-width="12"/>
+</g>
+<!-- central spear and rune ring -->
+<g fill="none" stroke="#c5a77b" opacity=".86">
+ <circle cx="900" cy="450" r="360" stroke-width="4"/>
+ <circle cx="900" cy="450" r="342" stroke-width="2" stroke-dasharray="5 17"/>
+ <path d="M900 110V810M865 190 900 130 935 190M865 720 900 780 935 720" stroke-width="8"/>
+ <path d="M900 250 950 300 900 350 850 300Z M900 550 950 600 900 650 850 600Z" stroke-width="5"/>
+</g>
+<!-- logo wordmark -->
+<text x="900" y="545" text-anchor="middle" font-family="Georgia,serif" font-size="168" font-weight="bold" letter-spacing="18" fill="#08090d" stroke="#07080b" stroke-width="24" paint-order="stroke">VEY RATH</text>
+<text x="900" y="545" text-anchor="middle" font-family="Georgia,serif" font-size="168" font-weight="bold" letter-spacing="18" fill="url(#metal)" stroke="#4c3b2d" stroke-width="3" paint-order="stroke">VEY RATH</text>
+<path d="M260 585Q900 650 1540 585" fill="none" stroke="#a83c34" stroke-width="8" opacity=".8" filter="url(#glow)"/>
+<text x="900" y="645" text-anchor="middle" font-family="Georgia,serif" font-size="29" letter-spacing="13" fill="#d2b88e">BOZKIRIN YEMİNLERİ</text>
+<!-- small mounted silhouettes -->
+<g fill="#07090d" opacity=".9"><path d="M330 850q50-65 100 0l-18 15h-75zM1370 850q50-65 100 0l-18 15h-75z"/><path d="M380 850v-90l-12-35 30 25 24-25-8 45v80M1420 850v-90l-12-35 30 25 24-25-8 45v80"/></g>
+<g fill="#a83c34" opacity=".72"><path d="M260 710 340 750 260 790ZM1540 710 1460 750 1540 790Z"/></g>
+<rect width="1800" height="1000" fill="none" stroke="#b18b5c" stroke-opacity=".35" stroke-width="18"/>
+</svg>
