@@ -102,7 +102,7 @@ html:fullscreen{width:100%;height:100%;overflow:hidden}
 html:fullscreen body{position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-height:0;margin:0;display:block;overflow:hidden}
 html:fullscreen .top,html:fullscreen .footer{display:none!important}
 html:fullscreen #stage{position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-width:0;min-height:0;margin:0;padding:0;overflow:hidden}
-html:fullscreen #game{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;border:0}
+html:fullscreen #game{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;border:0}\n#game:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;height:100dvh!important;min-width:0!important;min-height:0!important;border:0!important}
 html:fullscreen #game-loading{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden}
 #fullscreen-exit{display:none;position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);padding:10px 12px;background:#090a0fd9;border:1px solid #a47b4e;color:#ead4ac;font-size:.7rem}
 html:fullscreen #fullscreen-exit{display:block}
@@ -228,9 +228,12 @@ const fullscreenButton=document.querySelector('#fullscreen');
 async function toggleVeyrathFullscreen(){
  try{
   if(!document.fullscreenElement){
-   const root=document.documentElement;
-   if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
-   else if(frame.requestFullscreen)await frame.requestFullscreen();
+   if(!frame.hidden && frame.requestFullscreen){
+    await frame.requestFullscreen({navigationUI:'hide'});
+   }else{
+    const root=document.documentElement;
+    if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+   }
   }else if(document.exitFullscreen)await document.exitFullscreen();
  }catch(error){console.warn('Tam ekran açılamadı:',error);}
 }
