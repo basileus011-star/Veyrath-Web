@@ -105,6 +105,22 @@ html:fullscreen #stage{position:absolute;inset:0;width:100vw;height:100%;height:
 html:fullscreen #game{position:absolute;inset:0;width:100%;height:100%}
 html:fullscreen #game-loading{position:absolute;inset:0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Loading screen: artwork only, no logo tile or frosted panel. */
+#game-loading .loading-card{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ padding:0!important;
+ border-radius:0!important;
+}
+#game-loading .loading-card:before{display:none!important}
+#game-loading .loading-mark{display:none!important}
+#game-loading.game-loading:before{
+ background:linear-gradient(0deg,#07090f70 0%,#07090f08 55%,#07090f12 100%)!important;
+}
 </style>
 </head>
 <body>
@@ -118,7 +134,7 @@ html:fullscreen #game-loading{position:absolute;inset:0}
 </header>
 <main id="stage">
  <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
-<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><img class="loading-mark" src="./assets/1796033142210.jpg" alt="Veyrath logosu"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
+<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
  <section id="welcome">
   <div class="hero">
    <div class="hero-copy">
