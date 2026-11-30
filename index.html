@@ -106,9 +106,8 @@ html:fullscreen #game{position:absolute;inset:0;width:100%;height:100%}
 html:fullscreen #game-loading{position:absolute;inset:0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-\n#game-loading .loading-title{display:block;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,7vw,3.4rem);font-weight:500;line-height:1;letter-spacing:.24em;text-indent:.24em;color:#e3c18d;text-shadow:0 4px 24px #000,0 0 42px #000b;margin-bottom:8px}\n
-#game-loading .loading-title-art{width:min(88vw,680px);height:clamp(112px,24vw,190px);background-image:url("./assets/1796033142210.jpg");background-repeat:no-repeat;background-size:100% auto;background-position:center 53%;mix-blend-mode:screen;filter:drop-shadow(0 8px 18px #000d);margin:0 auto -12px}
-@media(max-width:430px){#game-loading .loading-title-art{width:94vw;height:clamp(104px,29vw,132px);background-position:center 53%;margin-bottom:-8px}}
+\n#game-loading .loading-title-art{display:block;width:min(92vw,880px);height:auto;object-fit:contain;filter:drop-shadow(0 8px 18px #000d);margin:0 auto 2px}
+@media(max-width:430px){#game-loading .loading-title-art{width:96vw;margin-bottom:0}}
 /* Loading screen: artwork only, no logo tile or frosted panel. */
 #game-loading .loading-card{
  display:contents!important;
@@ -138,7 +137,7 @@ html:fullscreen #game-loading{position:absolute;inset:0}
 </header>
 <main id="stage">
  <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
-<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-title-art" role="img" aria-label="Veyrath özgün logosundaki yazı"></div><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></section>
+<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><img class="loading-title-art" src="./assets/veyrath-title-band.webp" alt="Veyrath logosunun özgün yazı bölümü"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></section>
  <section id="welcome">
   <div class="hero">
    <div class="hero-copy">
