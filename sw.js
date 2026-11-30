@@ -1,4 +1,4 @@
-const CACHE='veyrath-pwa-2026-11-30-11';
+const CACHE='veyrath-pwa-2026-11-30-12';
 const SHELL=['./','./index.html','./manifest.webmanifest','./assets/1796033142210.jpg','./assets/1796033156062.jpg','./assets/file_00000000d2f88246873d6d789e0c3df8.png','./game/index.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
