@@ -96,7 +96,7 @@ body,html,#stage{background:#08090e}
 .nav button{background:#17131a;border-color:#78583f;color:#e5d4b8}
 .nav button:hover{background:#382027;border-color:#c49a68}
 #install{border-color:#a47b4e;color:#ead4ac}
-#welcome{background:linear-gradient(90deg,#07090ff5 0%,#090a11e8 28%,#090a11a8 57%,#090a116b 100%),linear-gradient(0deg,#07090fd9 0%,transparent 42%,#07090f77 100%),url("./assets/veyrath-logo-art.svg") center 44%/cover no-repeat;isolation:isolate}
+#welcome{background:linear-gradient(90deg,#07090ff5 0%,#090a11e8 28%,#090a11a8 57%,#090a116b 100%),linear-gradient(0deg,#07090fd9 0%,transparent 42%,#07090f77 100%),url("./assets/veyrath-logo.jpg") center 44%/cover no-repeat;isolation:isolate}
 .hero{grid-template-columns:minmax(0,1.05fr) minmax(290px,.7fr);gap:clamp(24px,4vw,70px)}
 .kicker{color:#d1ad78;letter-spacing:.3em}
 .kicker:before{background:#b88a58}
@@ -114,7 +114,7 @@ h1 span{color:#c9a878}
 .class-name{color:#f0e5d8}
 .class-loadout{color:#c0adb0}
 .footer{background:#08090e;border-top-color:#a87d4c44;color:#9b8a80}
-.game-loading{background:linear-gradient(0deg,#07090ff2 0%,#07090f6e 40%,#07090f55 100%),url("./assets/veyrath-logo-art.svg") center/cover no-repeat}
+.game-loading{background:linear-gradient(0deg,#07090ff2 0%,#07090f6e 40%,#07090f55 100%),url("./assets/veyrath-logo.jpg") center/cover no-repeat}
 .loading-card{width:min(440px,100%);padding:19px 24px 17px;border:1px solid #c09a6b66;background:linear-gradient(145deg,#0b0c12e8,#170e13e8);box-shadow:0 18px 70px #000c,0 0 32px #8d292b22;backdrop-filter:blur(10px);gap:9px}
 .loading-mark,.loading-title{display:none}
 .loading-kicker{color:#d7b27c;letter-spacing:.32em}
@@ -125,7 +125,7 @@ h1 span{color:#c9a878}
 #loading-percent{color:#c5a77b}
 button:focus-visible{outline-color:#e4bd83}
 @media(max-width:820px){
- #welcome{background:linear-gradient(180deg,#07090fa8 0%,#07090fdc 42%,#07090ff5 100%),url("./assets/veyrath-logo-art.svg") center 24%/auto 58% no-repeat,#08090e;align-items:end}
+ #welcome{background:linear-gradient(180deg,#07090fa8 0%,#07090fdc 42%,#07090ff5 100%),url("./assets/veyrath-logo.jpg") center 24%/auto 58% no-repeat,#08090e;align-items:end}
  .hero{grid-template-columns:1fr;gap:18px}
  .hero-copy{padding-top:36vh}
  h1{font-size:clamp(2.8rem,13vw,4.7rem)}
@@ -154,6 +154,13 @@ button:focus-visible{outline-color:#e4bd83}
 @media(prefers-reduced-motion:reduce){.game-loading:before,.game-loading:after,.loading-card:before,.loading-subtitle,.loading-track:after{animation:none!important}}
 
 
+/* Final logo integration: use the selected artwork on both entry and loading screens */
+.loading-mark{display:block;width:min(78vw,420px);height:auto;aspect-ratio:16/9;object-fit:contain;filter:drop-shadow(0 10px 28px #000c) drop-shadow(0 0 22px #b33a3566);animation:none}
+.loading-title{display:none}
+.game-loading{background:linear-gradient(0deg,#07090ff0 0%,#07090f86 48%,#07090f72 100%),url('./assets/veyrath-logo.jpg') center/cover no-repeat}
+.loading-card{width:min(520px,100%);gap:12px;padding:18px 22px;background:linear-gradient(145deg,#090b10d9,#160e13e8);border-color:#c09a6b80}
+#welcome{background:linear-gradient(90deg,#07090ff5 0%,#090a11e8 26%,#090a11a8 57%,#090a116b 100%),linear-gradient(0deg,#07090fd9 0%,transparent 42%,#07090f77 100%),url('./assets/veyrath-logo.jpg') center/cover no-repeat}
+@media(max-width:820px){#welcome{background:linear-gradient(180deg,#07090f9c 0%,#07090fdc 42%,#07090ff5 100%),url('./assets/veyrath-logo.jpg') center 24%/cover no-repeat,#08090e}.loading-mark{width:min(86vw,420px)}}
 </style>
 </head>
 <body>
@@ -167,7 +174,7 @@ button:focus-visible{outline-color:#e4bd83}
 </header>
 <main id="stage">
  <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe>
-<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><img class="loading-mark" src="./assets/veyrath-mark.svg" alt="Veyrath bozkurt mührü"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
+<section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><div class="loading-card"><img class="loading-mark" src="./assets/veyrath-logo.jpg" alt="Veyrath: kızıl ay altında bozkurt ve bozkır savaşçısı"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-title">VEY RATH</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></div></section>
  <section id="welcome">
   <div class="hero">
    <div class="hero-copy">
