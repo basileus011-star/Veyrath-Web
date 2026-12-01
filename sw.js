@@ -12,9 +12,8 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
   const url=new URL(request.url);
-  // Large Godot payloads must stream directly to the browser. Caching them can
-  // exceed mobile storage quotas and turn a successful download into a failure.
-  if(/\\.(wasm|pck)$/i.test(url.pathname)){
+  // Large Godot payloads must stream directly; mobile cache quotas must not block startup.
+  if(/\.(wasm|pck)$/i.test(url.pathname)){
     event.respondWith(fetch(request,{cache:'no-store'}));
     return;
   }
@@ -25,7 +24,6 @@ self.addEventListener('fetch',event=>{
       const response=await fetch(request,{cache:'no-store'});
       if(response.ok&&response.type==='basic'){
         const length=Number(response.headers.get('content-length')||0);
-        // Cache only small same-origin assets; cache failure never blocks delivery.
         if(length>0&&length<=2*1024*1024){
           try{await cache.put(request,response.clone());}catch(_){}
         }
