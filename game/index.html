@@ -1,3 +1,105 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0e"><title>Veyrath — Bozkırın Yeminleri</title><style>:root{color-scheme:dark;background:#090b0e;color:#eee8da;font-family:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090b0e}body{display:grid;place-items:center}#canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}#loading{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#24221d 0%,#111318 48%,#07090c 100%);transition:opacity .55s ease}#loading.done{opacity:0;pointer-events:none}.card{width:min(420px,100%);text-align:center;display:grid;justify-items:center;gap:14px}.mark{width:96px;height:96px;filter:drop-shadow(0 0 24px #c5a77b44);animation:float 3.8s ease-in-out infinite}.kicker{font:700 10px system-ui,sans-serif;letter-spacing:.34em;color:#c5a77b}h1{font-size:clamp(28px,6vw,42px);font-weight:500;letter-spacing:.22em;margin:0;color:#f0e5ce}.subtitle{font:11px system-ui,sans-serif;letter-spacing:.25em;color:#a89a80}.track{width:min(330px,90%);height:5px;background:#393329;border:1px solid #6f5b3e;overflow:hidden;margin-top:8px}#fill{height:100%;width:0;background:linear-gradient(90deg,#80603b,#e2c99a);box-shadow:0 0 16px #c5a77b88;transition:width .18s ease}#status{font:12px system-ui,sans-serif;color:#c6bdad;letter-spacing:.08em;min-height:18px}#percent{font:10px system-ui,sans-serif;color:#9e9078;letter-spacing:.2em}#error{display:none;color:#e5a89a;font:13px system-ui,sans-serif;line-height:1.5}#retry{display:none;border:1px solid #a68a5f;background:#29241d;color:#f0e5ce;padding:11px 22px;letter-spacing:.16em}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.mark{animation:none}#loading,#fill{transition:none}}</style><link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-</head><body><canvas id="canvas" tabindex="0" aria-label="Veyrath oyun alanı"></canvas><section id="loading" role="status" aria-live="polite"><div class="card"><img class="mark" src="../assets/veyrath-icon.svg" alt="Veyrath mührü"><div class="kicker">BOZKIRIN YEMİNLERİ</div><h1>VEY RATH</h1><div class="subtitle">KADİM DÜNYA UYANIYOR</div><div class="track"><div id="fill"></div></div><div id="status">Rünler ve yollar hazırlanıyor…</div><div id="percent">0%</div><div id="error"></div><button id="retry" type="button">YENİDEN DENE</button></div></section><script src="index.js"></script><script>(()=>{const loading=document.getElementById('loading'),fill=document.getElementById('fill'),status=document.getElementById('status'),percent=document.getElementById('percent'),error=document.getElementById('error'),retry=document.getElementById('retry');const report=(type,detail={})=>{if(window.parent!==window)window.parent.postMessage({type:'veyrath:'+type,...detail},location.origin);};const progress=(current,total)=>{if(total>0){const value=Math.max(0,Math.min(100,Math.round(current/total*100)));fill.style.width=value+'%';percent.textContent=value+'%';status.textContent='DÜNYA HAZIRLANIYOR';report('progress',{current,total,value});}else{status.textContent='KADİM DÜNYA UYANIYOR';report('progress',{current,total,value:null});}};async function start(){retry.style.display='none';error.style.display='none';loading.classList.remove('done');status.textContent='Rünler ve yollar hazırlanıyor…';try{if(typeof Engine==='undefined')throw new Error('Oyun başlatıcısı yüklenemedi. Sayfayı yenileyip tekrar dene.');if(!Engine.isWebGLAvailable())throw new Error('Tarayıcının WebGL desteği bulunamadı. Güncel bir tarayıcıyla tekrar dene.');const engine=new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":68149296,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]});await engine.startGame({onProgress:progress,canvas:document.getElementById('canvas')});fill.style.width='100%';percent.textContent='100%';status.textContent='YOLCULUK BAŞLIYOR';report('ready');window.setTimeout(()=>loading.classList.add('done'),260);window.setTimeout(()=>{loading.hidden=true;},900);}catch(err){const message=err&&err.message?err.message:'Oyun başlatılamadı.';status.textContent='YÜKLEME TAMAMLANAMADI';error.textContent=message;error.style.display='block';retry.style.display='inline-block';report('error',{message});}}retry.addEventListener('click',start);start();})();</script></body></html>
+</head><body><canvas id="canvas" tabindex="0" aria-label="Veyrath oyun alanı"></canvas><section id="loading" role="status" aria-live="polite"><div class="card"><img class="mark" src="../assets/veyrath-icon.svg" alt="Veyrath mührü"><div class="kicker">BOZKIRIN YEMİNLERİ</div><h1>VEY RATH</h1><div class="subtitle">KADİM DÜNYA UYANIYOR</div><div class="track"><div id="fill"></div></div><div id="status">Rünler ve yollar hazırlanıyor…</div><div id="percent">0%</div><div id="error"></div><button id="retry" type="button">YENİDEN DENE</button></div></section><script src="index.js"></script><script>
+window.VeyrathTextInput = (() => {
+  let element = null, activeId = 0, activeCallback = null;
+  const registered = new Map();
+  const ensure = () => {
+    if (element) return element;
+    element = document.createElement('input');
+    element.type = 'text';
+    element.autocomplete = 'off';
+    element.autocapitalize = 'none';
+    element.spellcheck = false;
+    element.setAttribute('aria-label', 'Metin girişi');
+    Object.assign(element.style, {
+      position: 'fixed', zIndex: '30', display: 'none', boxSizing: 'border-box',
+      padding: '0 10px', border: '1px solid #9b8058', borderRadius: '7px',
+      background: '#1a1918', color: '#f0e5ce', font: '16px system-ui, sans-serif',
+      outline: 'none', boxShadow: '0 2px 8px #0008', touchAction: 'manipulation',
+      WebkitAppearance: 'none', opacity: '1'
+    });
+    element.addEventListener('input', () => {
+      if (activeCallback && activeId) activeCallback(activeId, element.value, 'input');
+    });
+    element.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && activeId) {
+        event.preventDefault();
+        if (activeCallback) activeCallback(activeId, element.value, 'submit');
+        element.blur();
+      }
+    });
+    element.addEventListener('blur', () => {
+      const id = activeId, callback = activeCallback, value = element.value;
+      activeId = 0;
+      activeCallback = null;
+      element.style.display = 'none';
+      if (id && callback) callback(id, value, 'blur');
+    });
+    document.body.appendChild(element);
+    const canvas = document.getElementById('canvas');
+    canvas.addEventListener('pointerdown', event => {
+      for (const [id, entry] of registered) {
+        const r = entry.bounds;
+        if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) {
+          window.VeyrathTextInput.open(id, entry.value, entry.x, entry.y, entry.width, entry.height, entry.viewportWidth, entry.viewportHeight, entry.maxLength, entry.kind, entry.callback);
+          if (entry.callback) entry.callback(id, entry.value, 'focus');
+          event.preventDefault();
+          break;
+        }
+      }
+    }, true);
+    return element;
+  };
+  const position = (x, y, width, height, viewportWidth, viewportHeight) => {
+    const canvas = document.getElementById('canvas');
+    const bounds = canvas.getBoundingClientRect();
+    const sx = bounds.width / viewportWidth, sy = bounds.height / viewportHeight;
+    element.style.left = (bounds.left + x * sx) + 'px';
+    element.style.top = (bounds.top + y * sy) + 'px';
+    element.style.width = Math.max(44, width * sx) + 'px';
+    element.style.height = Math.max(34, height * sy) + 'px';
+  };
+  return {
+    register(id, value, x, y, width, height, viewportWidth, viewportHeight, maxLength, kind, callback) {
+      ensure();
+      const canvas = document.getElementById('canvas');
+      const bounds = canvas.getBoundingClientRect();
+      const sx = bounds.width / viewportWidth, sy = bounds.height / viewportHeight;
+      registered.set(id, {
+        value, x, y, width, height, viewportWidth, viewportHeight, maxLength, kind, callback,
+        bounds: { left: bounds.left + x * sx, top: bounds.top + y * sy, right: bounds.left + (x + width) * sx, bottom: bounds.top + (y + height) * sy }
+      });
+      if (activeId === id && element) position(x, y, width, height, viewportWidth, viewportHeight);
+    },
+    unregister(id) {
+      registered.delete(id);
+      if (activeId === id) this.close(id);
+    },
+    open(id, value, x, y, width, height, viewportWidth, viewportHeight, maxLength, kind, callback) {
+      const input = ensure();
+      if (activeId && activeId !== id) input.blur();
+      const sameField = activeId === id;
+      activeId = id;
+      activeCallback = callback;
+      input.type = kind === 'password' ? 'password' : 'text';
+      input.inputMode = kind === 'email' ? 'email' : 'text';
+      input.autocomplete = kind === 'password' ? 'current-password' : 'off';
+      input.maxLength = maxLength > 0 ? maxLength : 524288;
+      if (!sameField) input.value = value;
+      position(x, y, width, height, viewportWidth, viewportHeight);
+      input.style.display = 'block';
+      input.focus({ preventScroll: true });
+      try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) {}
+    },
+    close(id) {
+      if (!activeId || (id && activeId !== id)) return;
+      activeId = 0;
+      activeCallback = null;
+      element.blur();
+      element.style.display = 'none';
+    }
+  };
+})();
+</script>
+<script>(()=>{const loading=document.getElementById('loading'),fill=document.getElementById('fill'),status=document.getElementById('status'),percent=document.getElementById('percent'),error=document.getElementById('error'),retry=document.getElementById('retry');const report=(type,detail={})=>{if(window.parent!==window)window.parent.postMessage({type:'veyrath:'+type,...detail},location.origin);};const progress=(current,total)=>{if(total>0){const value=Math.max(0,Math.min(100,Math.round(current/total*100)));fill.style.width=value+'%';percent.textContent=value+'%';status.textContent='DÜNYA HAZIRLANIYOR';report('progress',{current,total,value});}else{status.textContent='KADİM DÜNYA UYANIYOR';report('progress',{current,total,value:null});}};async function start(){retry.style.display='none';error.style.display='none';loading.classList.remove('done');status.textContent='Rünler ve yollar hazırlanıyor…';try{if(typeof Engine==='undefined')throw new Error('Oyun başlatıcısı yüklenemedi. Sayfayı yenileyip tekrar dene.');if(!Engine.isWebGLAvailable())throw new Error('Tarayıcının WebGL desteği bulunamadı. Güncel bir tarayıcıyla tekrar dene.');const engine=new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":68152624,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]});await engine.startGame({onProgress:progress,canvas:document.getElementById('canvas')});fill.style.width='100%';percent.textContent='100%';status.textContent='YOLCULUK BAŞLIYOR';report('ready');window.setTimeout(()=>loading.classList.add('done'),260);window.setTimeout(()=>{loading.hidden=true;},900);}catch(err){const message=err&&err.message?err.message:'Oyun başlatılamadı.';status.textContent='YÜKLEME TAMAMLANAMADI';error.textContent=message;error.style.display='block';retry.style.display='inline-block';report('error',{message});}}retry.addEventListener('click',start);start();})();</script></body></html>
