@@ -1,31 +1,31 @@
-# Veyrath Official Website
+# Veyrath — Resmî Oyun Sitesi
 
-This repository contains the Veyrath public website source and the previous browser-export files.
+Bu depo Veyrath'ın resmî tanıtım, indirme ve güncelleme merkezini içerir.
 
-## New official website
+## Yayın
 
-The new official download and update center is in `site/`. It is designed for static hosting and does not launch the game in the browser.
+Cloudflare Pages, kökteki `wrangler.toml` dosyasını kullanır ve doğrudan `site/` klasörünü yayınlar. Eski tarayıcı oyunu denemesi ve `dist/` çıktısı resmî sitenin parçası değildir.
 
-- About Veyrath
-- Official download center (Android / Windows)
-- Current release and release history
-- Update announcements and release notes
-- Media gallery
-- Community and support information
+## Otomatik sürüm ve indirme merkezi
 
-## Release feed
+Site, herkese açık GitHub Releases API'sini oyun deposundan okur:
 
-Edit `site/data/releases.json` when a real game build is published. The website automatically displays the first entry in `releases` as the current release and keeps the remaining entries in the version archive.
+`https://github.com/basileus011-star/Veyrath/releases`
 
-Do not add example or unpublished versions. Leave `releases` empty until there is a real downloadable build.
+Yeni bir **kararlı (draft olmayan, prerelease olmayan)** GitHub Release yayımlandığında:
+- En yeni sürüm indirme merkezinde güncel sürüm olarak görünür.
+- Release açıklaması güncelleme notu ve duyuru olarak gösterilir.
+- `.apk` dosyaları Android indirmesi olarak listelenir.
+- `.exe`, `.msi` veya `.zip` dosyaları Windows indirmesi olarak listelenir.
+- Önceki sürümler arşivde kalır ve kendi GitHub indirme bağlantılarını korur.
 
-Each release may contain:
-- `version`, `date`, `title`, `summary`
-- `announcement` and optional `notesUrl`
-- `downloads.android` and `downloads.windows` (direct HTTPS download URLs)
+Henüz yayımlanmamış sürüm veya dosya için sahte indirme bağlantısı eklemeyin. İlk gerçek sürüm çıkana kadar indirme düğmeleri yayın beklediğini gösterir.
 
-## Netlify deployment
+`site/data/releases.json` yalnızca GitHub API erişilemediğinde kullanılacak yedek veri kaynağıdır.
 
-The root `netlify.toml` sets the publish directory to `site`. The old browser game export is outside the publish directory and is not deployed with the new website.
+## Ücretsiz altyapı
 
-No paid hosting service is required for the static site. The current live website is not changed by this branch until the new deployment is verified.
+- Cloudflare Pages: statik web sitesi.
+- GitHub Releases: oyun dosyaları ve sürüm arşivi.
+- GitHub Actions: gerektiğinde otomatik yayınlama iş akışları.
+- Supabase: oyun tarafındaki hesap/veri altyapısı; bu web sitesi henüz Supabase'e bağlanmaz.
