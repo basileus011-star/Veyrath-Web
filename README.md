@@ -1,13 +1,31 @@
-# Veyrath Web
+# Veyrath Official Website
 
-Public static website shell and installable PWA for Veyrath.
+This repository contains the Veyrath public website source and the previous browser-export files.
 
-- The original Godot project remains in the private source repository.
-- This repository contains only the web landing page and playable Godot Web export.
-- Open the site and press **OYNA** to play in the browser.
-- The **Ana ekrana ekle** action uses the browser install prompt where available and provides platform-specific steps for Android and iOS when a native prompt is unavailable.
-- The web app manifest enables standalone, landscape-oriented launch.
-- The service worker caches the app shell and game files as they are first loaded, so a previously opened game can be available offline after caching completes.
-- GitHub Pages hosts this static site for free. No paid hosting or app-store distribution is required.
+## New official website
 
-The source project is not published here.
+The new official download and update center is in `site/`. It is designed for static hosting and does not launch the game in the browser.
+
+- About Veyrath
+- Official download center (Android / Windows)
+- Current release and release history
+- Update announcements and release notes
+- Media gallery
+- Community and support information
+
+## Release feed
+
+Edit `site/data/releases.json` when a real game build is published. The website automatically displays the first entry in `releases` as the current release and keeps the remaining entries in the version archive.
+
+Do not add example or unpublished versions. Leave `releases` empty until there is a real downloadable build.
+
+Each release may contain:
+- `version`, `date`, `title`, `summary`
+- `announcement` and optional `notesUrl`
+- `downloads.android` and `downloads.windows` (direct HTTPS download URLs)
+
+## Netlify deployment
+
+The root `netlify.toml` sets the publish directory to `site`. The old browser game export is outside the publish directory and is not deployed with the new website.
+
+No paid hosting service is required for the static site. The current live website is not changed by this branch until the new deployment is verified.
