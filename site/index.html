@@ -130,6 +130,31 @@ const $=s=>document.querySelector(s);
 const safeUrl=value=>{if(typeof value!=="string"||!value.trim())return null;try{const u=new URL(value,location.href);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}};
 const makeDownload=(name,detail,url)=>{const row=document.createElement("div");row.className="platform";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=name;const small=document.createElement("small");small.textContent=detail;info.append(strong,small);row.append(info);const link=safeUrl(url);if(link){const a=document.createElement("a");a.className="btn";a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="İNDİR";row.append(a)}else{const badge=document.createElement("span");badge.className="pill";badge.textContent="YAKINDA";row.append(badge)}return row};
 function renderReleases(data){const releases=Array.isArray(data.releases)?data.releases:[];const latest=releases[0]||null;$("#year").textContent=new Date().getFullYear();if(latest){$("#latest-version").textContent=latest.version||data.latestVersion||"Sürüm";$("#release-status").textContent="YAYINDA";$("#latest-summary").textContent=latest.summary||latest.title||"Yeni sürüm yayımlandı.";const box=$("#platform-downloads");box.replaceChildren();const downloads=latest.downloads||{};box.append(makeDownload("Android",downloads.androidLabel||"APK • Android",downloads.android),makeDownload("Windows",downloads.windowsLabel||"PC • Windows",downloads.windows));if(latest.announcement){const n=$("#release-announcement");n.hidden=false;n.textContent=latest.announcement}}const history=$("#release-history");history.replaceChildren();if(!releases.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Henüz yayımlanmış bir sürüm bulunmuyor. İlk sürüm duyurulduğunda sürüm geçmişi burada görünecek.";history.append(empty);return}for(const item of releases){const row=document.createElement("article");row.className="history-item";const version=document.createElement("div");version.className="v";version.textContent=item.version||"Sürüm";const desc=document.createElement("div");const title=document.createElement("strong");title.textContent=item.title||"Veyrath güncellemesi";const date=document.createElement("small");date.textContent=item.date||"";const summary=document.createElement("small");summary.textContent=item.summary||"";desc.append(title,date,summary);row.append(version,desc);const notes=safeUrl(item.notesUrl);if(notes){const a=document.createElement("a");a.href=notes;a.target="_blank";a.rel="noopener noreferrer";a.textContent="SÜRÜM NOTLARI ↗";row.append(a)}else{const downloads=item.downloads||{};const url=safeUrl(downloads.android)||safeUrl(downloads.windows);if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="İNDİR ↗";row.append(a)}}history.append(row)}}
-fetch("./data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("feed");return r.json()}).then(renderReleases).catch(()=>{$("#year").textContent=new Date().getFullYear()});
+const RELEASES_API="https://api.github.com/repos/basileus011-star/Veyrath/releases?per_page=100";
+const RELEASE_PAGE="https://github.com/basileus011-star/Veyrath/releases";
+function releaseFromGitHub(item){
+ const assets=Array.isArray(item.assets)?item.assets:[];
+ const android=assets.find(a=>/\\.apk$/i.test(a.name));
+ const windows=assets.find(a=>/\\.(exe|msi|zip)$/i.test(a.name));
+ const size=a=>a?Math.max(1,Math.round(a.size/1048576*10)/10)+" MB":"";
+ return {
+  version:item.tag_name||item.name||"Sürüm",
+  date:item.published_at||item.created_at||"",
+  title:item.name||item.tag_name||"Veyrath güncellemesi",
+  summary:(item.body||"Resmî Veyrath sürümü yayımlandı.").slice(0,500),
+  announcement:item.body||"",
+  notesUrl:item.html_url||RELEASE_PAGE,
+  downloads:{
+   android:android?.browser_download_url||null,
+   androidLabel:android?android.name+" · "+size(android):"APK · Henüz yayımlanmadı",
+   windows:windows?.browser_download_url||null,
+   windowsLabel:windows?windows.name+" · "+size(windows):"PC paketi · Henüz yayımlanmadı"
+  }
+ };
+}
+fetch(RELEASES_API,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"})
+ .then(r=>{if(!r.ok)throw Error("GitHub Releases API "+r.status);return r.json()})
+ .then(items=>renderReleases({releases:items.filter(r=>!r.draft&&!r.prerelease).map(releaseFromGitHub)}))
+ .catch(()=>fetch("./data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fallback feed");return r.json()}).then(renderReleases).catch(()=>{$("#year").textContent=new Date().getFullYear()}));
 </script>
 </body></html>
