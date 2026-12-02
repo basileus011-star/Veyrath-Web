@@ -8,16 +8,16 @@ Cloudflare Pages, kökteki `wrangler.toml` dosyasını kullanır ve doğrudan `s
 
 ## Otomatik sürüm ve indirme merkezi
 
-Site, herkese açık GitHub Releases API'sini oyun deposundan okur:
+Site, herkese açık GitHub Releases API'sini bu depodan okur:
 
-`https://github.com/basileus011-star/Veyrath/releases`
+https://github.com/soireeio/Veyrath-Web/releases
 
-Yeni bir **kararlı (draft olmayan, prerelease olmayan)** GitHub Release yayımlandığında:
+Bu ayrı ve herkese açık yayın deposu, oyun kaynak kodunu yayımlamadan indirilebilir oyun paketlerini sunmak için kullanılır. Yeni bir kararlı (taslak olmayan, ön sürüm olmayan) GitHub Release yayımlandığında:
 - En yeni sürüm indirme merkezinde güncel sürüm olarak görünür.
 - Release açıklaması güncelleme notu ve duyuru olarak gösterilir.
 - `.apk` dosyaları Android indirmesi olarak listelenir.
 - `.exe`, `.msi` veya `.zip` dosyaları Windows indirmesi olarak listelenir.
-- Önceki sürümler arşivde kalır ve kendi GitHub indirme bağlantılarını korur.
+- Önceki sürümler arşivde kalır; sürüm notları ve mevcut platform indirmeleri korunur.
 
 Henüz yayımlanmamış sürüm veya dosya için sahte indirme bağlantısı eklemeyin. İlk gerçek sürüm çıkana kadar indirme düğmeleri yayın beklediğini gösterir.
 
@@ -26,6 +26,6 @@ Henüz yayımlanmamış sürüm veya dosya için sahte indirme bağlantısı ekl
 ## Ücretsiz altyapı
 
 - Cloudflare Pages: statik web sitesi.
-- GitHub Releases: oyun dosyaları ve sürüm arşivi.
+- GitHub Releases (`Veyrath-Web`): oyun dosyaları ve sürüm arşivi; oyun kaynak kodundan ayrı.
 - GitHub Actions: gerektiğinde otomatik yayınlama iş akışları.
 - Supabase: oyun tarafındaki hesap/veri altyapısı; bu web sitesi henüz Supabase'e bağlanmaz.
