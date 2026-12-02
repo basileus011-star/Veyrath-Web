@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Veyrath — Bozkırın Yeminleri",
+  "short_name": "Veyrath",
+  "description": "Türk mitolojisinden ilham alan özgün 3D aksiyon RPG.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "icons": [
+    {
+      "src": "./assets/1796033142210.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
