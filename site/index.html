@@ -135,8 +135,8 @@ const RELEASES_API="https://api.github.com/repos/soireeio/Veyrath-Web/releases?p
 const RELEASE_PAGE="https://github.com/soireeio/Veyrath-Web/releases";
 function releaseFromGitHub(item){
  const assets=Array.isArray(item.assets)?item.assets:[];
- const android=assets.find(a=>/\\.apk$/i.test(a.name));
- const windows=assets.find(a=>/\\.(exe|msi|zip)$/i.test(a.name));
+ const android=assets.find(a=>/\.apk$/i.test(a.name));
+ const windows=assets.find(a=>/\.(exe|msi|zip)$/i.test(a.name));
  const size=a=>a?Math.max(1,Math.round(a.size/1048576*10)/10)+" MB":"";
  return {
   version:item.tag_name||item.name||"Sürüm",
