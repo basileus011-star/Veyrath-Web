@@ -23,3 +23,11 @@
 .character-label{display:inline-block;margin-top:16px;color:#d8b875;font-size:.6rem;letter-spacing:.2em}
 @media(max-width:850px){.myth-grid,.character-grid{grid-template-columns:1fr 1fr}.myth-card:last-child{grid-column:span 2;min-height:270px}}
 @media(max-width:620px){.myth-grid,.character-grid{grid-template-columns:1fr}.myth-card:last-child{grid-column:auto}.myth-card{min-height:290px}.character-grid{margin-top:38px}}
+
+
+/* Source-project artwork gallery */
+.game-source-gallery figure{background:#0a0d10;border-color:#c9a56d66}
+.game-source-gallery img{object-fit:cover;object-position:center;min-height:250px}
+.game-source-gallery figure:nth-child(2) img,.game-source-gallery figure:nth-child(3) img{object-fit:cover;background:#090b0e}
+.gallery-source-note{margin:16px 0 0;color:#9f9b91;font-size:.78rem;line-height:1.7;letter-spacing:.02em}
+@media(max-width:620px){.game-source-gallery img{min-height:170px}}
