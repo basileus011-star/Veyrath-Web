@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#0b0b0e"/><stop offset=".58" stop-color="#211513"/><stop offset="1" stop-color="#09090b"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#b66b43" stop-opacity=".34"/><stop offset=".48" stop-color="#8c4a32" stop-opacity=".13"/><stop offset="1" stop-color="#160d0d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#e6c997" stop-opacity=".85"/><stop offset="1" stop-color="#8d6945" stop-opacity=".18"/></linearGradient>
+ <pattern id="grain" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M8 16h2m42 31h1m28 37h2M20 70h1M70 10h1" stroke="#d4b17d" stroke-opacity=".18" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="url(#stone)"/><rect width="1200" height="900" fill="url(#glow)"/><rect width="1200" height="900" fill="url(#grain)"/>
+<g fill="none" stroke="url(#gold)" stroke-width="3">
+ <path d="M600 70 920 250v330L600 810 280 580V250Z" opacity=".7"/>
+ <path d="M600 112 875 270v285L600 760 325 555V270Z" opacity=".35"/>
+ <circle cx="600" cy="405" r="248" stroke-dasharray="3 18" opacity=".8"/>
+ <circle cx="600" cy="405" r="214" opacity=".3"/>
+ <path d="M600 142v526M337 405h526M414 219l372 372M786 219 414 591" stroke-width="1.5" opacity=".36"/>
+</g>
+<g fill="none" stroke="#c49a66" stroke-width="5" opacity=".52">
+ <path d="M600 190 630 250 600 310 570 250Z"/><path d="M600 500 630 560 600 620 570 560Z"/>
+ <path d="M390 405 450 375 510 405 450 435Z"/><path d="M690 405 750 375 810 405 750 435Z"/>
+ <path d="M600 340v130M535 405h130" stroke-width="2"/>
+</g>
+<g fill="#c49a66" opacity=".36"><circle cx="600" cy="405" r="7"/><circle cx="600" cy="250" r="5"/><circle cx="600" cy="560" r="5"/><circle cx="450" cy="405" r="5"/><circle cx="750" cy="405" r="5"/></g>
+<path d="M0 770Q240 700 420 770T820 755T1200 770V900H0Z" fill="#08090b" opacity=".72"/>
+<path d="M0 820Q250 760 500 830T1000 815T1200 825" fill="none" stroke="#8f6041" stroke-opacity=".28" stroke-width="3"/>
+</svg>
