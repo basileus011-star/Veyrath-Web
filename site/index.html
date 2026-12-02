@@ -25,64 +25,10 @@ footer{padding:30px 0;color:var(--muted);font-size:.72rem}.foot{display:flex;jus
 @media(max-width:850px){.nav{gap:12px}.nav a{font-size:.68rem}.download-feature{grid-template-columns:1fr}.grid.three{grid-template-columns:1fr 1fr}.hero{min-height:570px}.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:span 2}}
 @media(max-width:620px){header{height:auto;min-height:68px}.head{padding:9px 0;align-items:flex-start;flex-direction:column;gap:5px}.brand img{height:38px;width:112px}.nav{width:100%;overflow-x:auto;padding:5px 0 7px;gap:17px}.nav a{white-space:nowrap;font-size:.64rem}.nav .nav-download{padding:6px 9px}.wrap{width:min(var(--max),calc(100% - 28px))}.hero{min-height:560px}.hero:before{background:linear-gradient(90deg,#090a0df2,#090a0d9c 70%,#090a0d70),linear-gradient(0deg,#090a0d,transparent 60%),url("./assets/1796033156062.jpg") 58% center/cover no-repeat}.hero-inner{padding:70px 0}.hero p{font-size:1rem}.content{padding:62px 0!important}.grid.three,.support{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;gap:8px}.gallery figure,.gallery img{min-height:145px}.history-item{grid-template-columns:1fr auto;gap:5px 12px}.history-item .v{grid-row:span 2}.history-item a{grid-column:2}.foot{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-/* Visual refinement pass: richer depth, clearer hierarchy, and tactile interactions. */
-:root{--gold:#d3ad73;--gold2:#f0d9ad;--line:#d0a76a35}
-body{background-color:#08090c;background-image:radial-gradient(ellipse at 12% 18%,#34271922,transparent 34%),radial-gradient(ellipse at 88% 58%,#26313b20,transparent 38%),linear-gradient(180deg,#090a0d 0%,#0c0d11 52%,#08090c 100%)}
-header{background:rgba(8,9,12,.88);box-shadow:0 8px 30px #0005}
-.brand img{filter:drop-shadow(0 0 12px #d0a76a22)}
-.nav a{position:relative;padding-block:9px}
-.nav a:not(.nav-download):after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);transition:right .25s}
-.nav a:not(.nav-download):hover:after,.nav a:not(.nav-download):focus-visible:after{right:0}
-.nav .nav-download{background:linear-gradient(135deg,#c9a56d16,#c9a56d04);box-shadow:inset 0 0 18px #c9a56d0b}
-.hero{min-height:clamp(590px,78vh,790px)}
-.hero:before{background-image:linear-gradient(90deg,#08090cf5 0%,#08090cce 38%,#08090c55 76%,#08090c66 100%),linear-gradient(0deg,#08090c 0%,transparent 36%),url("./assets/1796033156062.jpg");background-position:center,center,center 42%;background-size:cover}
-.hero-inner{position:relative}
-.hero-inner:after{content:"";display:block;width:min(420px,80%);height:1px;margin-top:44px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.65}
-h1{font-size:clamp(4.2rem,11vw,9.4rem);letter-spacing:.16em;background:linear-gradient(180deg,#fff5df 5%,#d6b47d 65%,#8e6b42);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 12px 28px #000b)}
-.hero-sub{letter-spacing:.42em}
-.btn{position:relative;overflow:hidden;box-shadow:0 8px 24px #0003,inset 0 1px #ffffff12}
-.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff18 48%,transparent 70%);transform:translateX(-120%);transition:transform .55s}
-.btn:hover:before{transform:translateX(120%)}
-.btn:hover{box-shadow:0 12px 28px #0006,0 0 0 1px #d7b57a22}
-section.content{position:relative}
-section.content:before{content:"";position:absolute;top:0;left:50%;width:min(520px,70%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#c9a56d55,transparent)}
-.section-head{margin-bottom:42px}
-.section-head h2{letter-spacing:-.025em}
-.section-head p{max-width:650px;font-size:1.02rem;line-height:1.85}
-.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#1a1c21 0%,#111318 62%,#0c0e12 100%);border-color:#c9a56d38;box-shadow:0 18px 44px #0002;transition:transform .25s,border-color .25s,box-shadow .25s}
-.panel:before{content:"";position:absolute;inset:0 auto auto 0;width:70px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.7}
-.panel:hover{transform:translateY(-4px);border-color:#d3ad7380;box-shadow:0 24px 50px #0005}
-.symbol{background:linear-gradient(145deg,#d3ad7317,#d3ad7305);box-shadow:inset 0 0 18px #d3ad7309}
-.release-main{box-shadow:0 24px 60px #0004;background:radial-gradient(ellipse at 100% 0%,#b18a4b1b,transparent 44%),linear-gradient(145deg,#1c1a17,#101217)}
-.release-main:before{content:"";position:absolute;inset:12px;border:1px solid #d3ad7317;pointer-events:none}
-.release-main>*{position:relative;z-index:1}
-.platform{border-color:#d3ad7320;transition:background .2s,border-color .2s}
-.platform:hover{background:#c9a56d0b;border-color:#d3ad7355}
-.pill{background:#c9a56d0b}
-.history-item{border-color:#d3ad7320;transition:background .2s,border-color .2s}
-.history-item:hover{background:#17191f;border-color:#d3ad7355}
-.gallery figure{box-shadow:0 16px 36px #0005}
-.gallery figure:after{content:"";position:absolute;inset:0;border:1px solid #d3ad732b;pointer-events:none}
-.gallery img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
-.gallery figure:hover img{filter:saturate(1.05) brightness(1.08)}
-.support .panel{min-height:190px}
-footer{border-top:1px solid #d3ad7318;background:#08090c}
-:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
-@media(max-width:620px){
- .hero{min-height:590px}
- .hero:before{background-image:linear-gradient(90deg,#08090cf0 0%,#08090cae 68%,#08090c66 100%),linear-gradient(0deg,#08090c 0%,transparent 58%),url("./assets/1796033156062.jpg");background-position:center,center,58% center}
- h1{letter-spacing:.11em;font-size:clamp(3.5rem,16vw,5.8rem)}
- .hero-sub{letter-spacing:.25em}
- .hero-inner:after{margin-top:32px}
- .panel{padding:21px}
- .nav .nav-download{box-shadow:none}
-}
-@media(hover:none){.panel:hover{transform:none}.btn:hover{transform:none}}
-
 </style>
 <link rel="stylesheet" href="./assets/official-identity.css">
 <link rel="stylesheet" href="./assets/mythic-world.css">
+<link rel="stylesheet" href="./assets/portal-refinement.css">
 </head>
 <body>
 <header><div class="wrap head">
@@ -133,29 +79,7 @@ const makeDownload=(name,detail,url)=>{const row=document.createElement("div");r
 function renderReleases(data){const releases=Array.isArray(data.releases)?data.releases:[];const latest=releases[0]||null;$("#year").textContent=new Date().getFullYear();if(latest){$("#latest-version").textContent=latest.version||data.latestVersion||"Sürüm";$("#release-status").textContent="YAYINDA";$("#latest-summary").textContent=latest.summary||latest.title||"Yeni sürüm yayımlandı.";const box=$("#platform-downloads");box.replaceChildren();const downloads=latest.downloads||{};box.append(makeDownload("Android",downloads.androidLabel||"APK • Android",downloads.android),makeDownload("Windows",downloads.windowsLabel||"PC • Windows",downloads.windows));if(latest.announcement){const n=$("#release-announcement");n.hidden=false;n.textContent=latest.announcement}}const history=$("#release-history");history.replaceChildren();if(!releases.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Henüz yayımlanmış bir sürüm bulunmuyor. İlk sürüm duyurulduğunda sürüm geçmişi burada görünecek.";history.append(empty);return}for(const item of releases){const row=document.createElement("article");row.className="history-item";const version=document.createElement("div");version.className="v";version.textContent=item.version||"Sürüm";const desc=document.createElement("div");const title=document.createElement("strong");title.textContent=item.title||"Veyrath güncellemesi";const date=document.createElement("small");date.textContent=item.date||"";const summary=document.createElement("small");summary.textContent=item.summary||"";desc.append(title,date,summary);row.append(version,desc);const actions=document.createElement("div");actions.className="history-actions";const notes=safeUrl(item.notesUrl);if(notes){const a=document.createElement("a");a.href=notes;a.target="_blank";a.rel="noopener noreferrer";a.textContent="SÜRÜM NOTLARI ↗";actions.append(a)}const downloads=item.downloads||{};for(const [label,url] of [["ANDROID İNDİR ↗",downloads.android],["WINDOWS İNDİR ↗",downloads.windows]]){const safe=safeUrl(url);if(safe){const a=document.createElement("a");a.href=safe;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;actions.append(a)}}if(actions.childElementCount)row.append(actions);history.append(row)}}
 const RELEASES_API="https://api.github.com/repos/soireeio/Veyrath-Web/releases?per_page=100";
 const RELEASE_PAGE="https://github.com/soireeio/Veyrath-Web/releases";
-function releaseFromGitHub(item){
- const assets=Array.isArray(item.assets)?item.assets:[];
- const android=assets.find(a=>/\.apk$/i.test(a.name));
- const windows=assets.find(a=>/\.(exe|msi|zip)$/i.test(a.name));
- const size=a=>a?Math.max(1,Math.round(a.size/1048576*10)/10)+" MB":"";
- return {
-  version:item.tag_name||item.name||"Sürüm",
-  date:item.published_at||item.created_at||"",
-  title:item.name||item.tag_name||"Veyrath güncellemesi",
-  summary:(item.body||"Resmî Veyrath sürümü yayımlandı.").slice(0,500),
-  announcement:item.body||"",
-  notesUrl:item.html_url||RELEASE_PAGE,
-  downloads:{
-   android:android?.browser_download_url||null,
-   androidLabel:android?android.name+" · "+size(android):"APK · Henüz yayımlanmadı",
-   windows:windows?.browser_download_url||null,
-   windowsLabel:windows?windows.name+" · "+size(windows):"PC paketi · Henüz yayımlanmadı"
-  }
- };
-}
-fetch(RELEASES_API,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"})
- .then(r=>{if(!r.ok)throw Error("GitHub Releases API "+r.status);return r.json()})
- .then(items=>renderReleases({releases:items.filter(r=>!r.draft&&!r.prerelease).map(releaseFromGitHub)}))
- .catch(()=>fetch("./data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fallback feed");return r.json()}).then(renderReleases).catch(()=>{$("#year").textContent=new Date().getFullYear()}));
+function releaseFromGitHub(item){const assets=Array.isArray(item.assets)?item.assets:[];const android=assets.find(a=>/\.apk$/i.test(a.name));const windows=assets.find(a=>/\.(exe|msi|zip)$/i.test(a.name));const size=a=>a?Math.max(1,Math.round(a.size/1048576*10)/10)+" MB":"";return{version:item.tag_name||item.name||"Sürüm",date:item.published_at||item.created_at||"",title:item.name||item.tag_name||"Veyrath güncellemesi",summary:(item.body||"Resmî Veyrath sürümü yayımlandı.").slice(0,500),announcement:item.body||"",notesUrl:item.html_url||RELEASE_PAGE,downloads:{android:android?.browser_download_url||null,androidLabel:android?android.name+" · "+size(android):"APK · Henüz yayımlanmadı",windows:windows?.browser_download_url||null,windowsLabel:windows?windows.name+" · "+size(windows):"PC paketi · Henüz yayımlanmadı"}}}
+fetch(RELEASES_API,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"}).then(r=>{if(!r.ok)throw Error("GitHub Releases API "+r.status);return r.json()}).then(items=>renderReleases({releases:items.filter(r=>!r.draft&&!r.prerelease).map(releaseFromGitHub)})).catch(()=>fetch("./data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fallback feed");return r.json()}).then(renderReleases).catch(()=>{$("#year").textContent=new Date().getFullYear()}));
 </script>
 </body></html>
