@@ -3,148 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b0e">
-<meta name="description" content="Veyrath — Türk mitolojisinden ilham alan özgün 3D aksiyon RPG. Bozkırın yemini seni çağırıyor.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b0a09">
+<meta name="description" content="Veyrath — Türk mitolojisinden ilham alan özgün 3D aksiyon-macera. Resmî oyun sitesi, indirme merkezi ve güncellemeler.">
+<meta property="og:title" content="VEY RATH — Bozkırın Yeminleri">
+<meta property="og:description" content="Kadim yeminler yeniden uyanıyor. Veyrath'ın resmî dünyasına hoş geldin.">
+<meta property="og:type" content="website">
 <link rel="icon" href="./assets/1796033142210.jpg" type="image/jpeg">
-<link rel="apple-touch-icon" href="./assets/1796033142210.jpg">
-<title>Veyrath — Bozkırın Yeminleri</title>
+<title>VEY RATH — Resmî Oyun Sitesi</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b090a;color:#eee3d0;--gold:#b99766;--gold-bright:#dfc18d;--muted:#b9aa92;--stone:#15120f;--ember:#71342d}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;min-height:0;overflow:hidden;background:#0b090a}
-body{height:100dvh;display:grid;grid-template-rows:68px minmax(0,1fr) 40px}
-button{font:inherit;cursor:pointer;color:inherit;border:1px solid #66543d;background:#201b16;border-radius:5px;padding:12px 16px;letter-spacing:.08em;font-weight:700;transition:background .16s ease,border-color .16s ease,transform .16s ease}button:hover:not(:disabled){background:#34291f;border-color:#dfc18d}button:active:not(:disabled){background:#15120f;transform:translateY(1px)}
-button:focus-visible{outline:2px solid #ead3a6;outline-offset:3px}
-button:disabled{opacity:.55;cursor:wait}
-.top{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-bottom:1px solid #a87d4c55;background:#0d0c0bf5;z-index:2}
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand img{display:block;width:clamp(104px,14vw,156px);height:46px;object-fit:contain;filter:drop-shadow(0 3px 12px #000b)}
-.nav{display:flex;align-items:center;gap:8px}
-.nav button{font-size:.68rem;padding:10px 12px;background:#201b16;border-color:#66543d;color:#eee3d0}
-#install{border-color:#a47b4e;color:#ead4ac}
-#stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#0b090a}
-#game{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#090b0e}
-#game[hidden],#welcome[hidden],#game-loading[hidden],#install-help[hidden],#controls-help[hidden]{display:none}
-#welcome{position:absolute;inset:0;overflow:auto;display:grid;align-items:center;padding:clamp(22px,5vw,76px);background:linear-gradient(90deg,#0b090ae8 0%,#0b090a88 42%,#0b090a22 100%),linear-gradient(0deg,#0b090ac4,transparent 58%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center/cover no-repeat}
-.hero{width:min(1200px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.72fr);align-items:center;gap:clamp(26px,5vw,82px)}
-.kicker{display:flex;align-items:center;gap:12px;color:#d1ad78;font-size:.72rem;letter-spacing:.28em;font-weight:800;text-transform:uppercase}
-.kicker:before{content:"";width:38px;height:1px;background:#b88a58}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.5rem,9vw,8rem);line-height:.9;letter-spacing:.12em;font-weight:500;margin:20px 0 18px;text-shadow:0 8px 40px #000}
-h1 span{display:block;color:#c9a878;font-size:.44em;letter-spacing:.36em;margin-top:18px}
-.lead{max-width:570px;color:#e2d7ca;font-family:Georgia,serif;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.65;text-shadow:0 2px 12px #000}
-.sublead{max-width:520px;color:#c0b7b3;line-height:1.7;font-size:.92rem;text-shadow:0 2px 10px #000}
-.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
-#play{min-width:205px;padding:16px 25px;background:linear-gradient(135deg,#8b4438,#51241f);border-color:#dfc18d;color:#fff7e8;box-shadow:0 12px 36px #0008;letter-spacing:.18em}#play:hover:not(:disabled){background:linear-gradient(135deg,#a05243,#6b2e2a);box-shadow:0 16px 42px #000b}
-.hint{color:#c0b7b3;font-size:.78rem;line-height:1.6;margin-top:16px}
-.realm-card{border:1px solid #b9976677;background:linear-gradient(145deg,#15120fee,#201a15ed);box-shadow:0 24px 80px #000b;padding:26px;backdrop-filter:blur(10px);position:relative}
-.realm-card:before,.realm-card:after{content:"";position:absolute;width:24px;height:24px;border-color:#dfc18d;border-style:solid;opacity:.65}
-.realm-card:before{top:9px;left:9px;border-width:1px 0 0 1px}
-.realm-card:after{right:9px;bottom:9px;border-width:0 1px 1px 0}
-.card-kicker{color:#d3ad79;font-size:.68rem;letter-spacing:.24em;font-weight:800}
-.realm-card h2{font-family:Georgia,serif;font-size:1.7rem;font-weight:500;margin:10px 0 20px}
-.class-list{display:grid}
-.class-row{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #ffffff20}
-.class-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #8e785b;color:#dfc18d;font-size:1.25rem}
-.class-name{font-family:Georgia,serif;font-size:1.1rem;color:#f0e5d8}
-.class-loadout{font-size:.72rem;letter-spacing:.13em;color:#c0adb0;margin-top:4px}
-.card-foot{border-top:1px solid #ffffff20;margin-top:10px;padding-top:18px;color:#d3ad79;font-size:.7rem;letter-spacing:.2em;text-align:center}
-.footer{min-width:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,58px);border-top:1px solid #a87d4c44;background:#0b090a;color:#b9aa92;font-size:.66rem;letter-spacing:.12em}
-.game-loading{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:8px;overflow:hidden;padding:18px;text-align:center;background:#0b090a url("./assets/1796033156062.jpg") center/cover no-repeat}
-.game-loading:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b090a88 0%,#0b090a08 55%,#0b090a12 100%);pointer-events:none}
-.loading-title-art{display:block;position:relative;z-index:2;width:min(96vw,1100px);height:auto;max-height:42vh;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 18px #000d);margin:0 auto 2px}
-.loading-kicker,.loading-subtitle,.loading-track,#loading-status,#loading-percent,#loading-retry{position:relative;z-index:2}
-.loading-kicker{font-size:.68rem;letter-spacing:.3em;color:#e3c18e;font-weight:800;text-shadow:0 2px 8px #000}
-.loading-subtitle{font-family:Georgia,serif;font-size:.9rem;letter-spacing:.18em;color:#fff0d6;text-shadow:0 2px 8px #000}
-.loading-track{width:min(260px,65vw);height:4px;margin-top:8px;border-radius:99px;background:#ffffff55;overflow:hidden}
-#loading-progress{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#842b30,#e0bd85);transition:width .18s ease}
-#loading-status{color:#fff3df;font-size:.76rem;min-height:18px;text-shadow:0 2px 8px #000}
-#loading-percent{color:#f0d19d;font-size:.66rem;text-shadow:0 2px 8px #000}
-#loading-retry{padding:8px 13px;font-size:.68rem}
-.dialog{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#050403dc;backdrop-filter:blur(9px)}
-.dialog-card{width:min(100%,480px);max-height:90%;overflow:auto;padding:26px;border:1px solid #b99766;background:#15120f;box-shadow:0 24px 80px #000b}
-.dialog-card h2{font-family:Georgia,serif;font-weight:500;font-size:1.6rem;margin:0 0 10px}
-.dialog-card p,.dialog-card li{color:var(--muted);line-height:1.7}
-.dialog-card ol{padding-left:22px}
-.dialog-card li{margin:7px 0}
-.dialog-card button{width:100%;margin-top:12px}
-#fullscreen-exit{display:none;position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);padding:10px 12px;background:#0d0c0bf0;border:1px solid #b99766;color:#dfc18d;font-size:.7rem}
-html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}
-html:fullscreen body{position:fixed;inset:0;margin:0;display:block}
-html:fullscreen .top,html:fullscreen .footer{display:none!important}
-html:fullscreen #stage{position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-width:0;min-height:0;margin:0;padding:0;overflow:hidden}
-html:fullscreen #game{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;border:0}
-html:fullscreen #game-loading{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden}
-html:fullscreen #fullscreen-exit{display:block}
-@media(max-width:820px){
- body{grid-template-rows:58px minmax(0,1fr) 32px}
- .top{padding:0 12px}
- .brand img{width:104px;height:40px}
- .nav{gap:5px}
- .nav button{font-size:.58rem;padding:8px 8px;letter-spacing:.03em}
- #welcome{padding:20px 16px;align-items:start;background:linear-gradient(180deg,#0b090a35 0%,#0b090ab8 46%,#0b090af0 100%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center top/100% auto no-repeat,#08090e}
- .hero{grid-template-columns:1fr;gap:16px;max-width:600px}
- .hero-copy{padding-top:clamp(150px,27vh,240px)}
- h1{font-size:clamp(2.7rem,12vw,4.7rem);margin:14px 0}
- h1 span{margin-top:12px}
- .lead{font-size:1rem}
- .sublead{font-size:.84rem}
- .realm-card{padding:18px}
- .realm-card h2{font-size:1.3rem;margin:7px 0 10px}
- .class-row{padding:9px 0}
- .footer{font-size:.52rem;padding:0 10px}
-}
-@media(max-width:430px){
- .nav button:first-child{display:none}
- #install{max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .footer span:last-child{display:none}
- .loading-title-art{width:98vw;height:auto;max-height:34vh;object-fit:contain;object-position:center}
-}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#0b0a09;--panel:#15120f;--panel2:#1c1712;--gold:#c4a16d;--gold2:#e4c895;--text:#f0e7d9;--muted:#b8ad9d;--line:#9a795044;--red:#783b32;--max:1180px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);line-height:1.6}a{color:inherit}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:76px;position:sticky;top:0;z-index:20;background:#0b0a09ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}.brand img{width:142px;height:48px;object-fit:contain}
+nav{display:flex;align-items:center;gap:5px}nav a{padding:10px 12px;text-decoration:none;color:#c9bdad;font-size:.76rem;letter-spacing:.07em;transition:.2s}nav a:hover,nav a.active{color:var(--gold2)}nav a.active:after{content:"";display:block;height:1px;background:var(--gold);margin-top:5px}
+.nav-download{border:1px solid #b89562!important;color:var(--gold2)!important;padding:9px 15px!important}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 11px}
+.hero{min-height:660px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#090807f2 0%,#0b0909d9 35%,#0b090970 72%,#0b0909a8 100%),linear-gradient(0deg,#0b0a09 0%,transparent 30%),url("./assets/file_00000000d2f88246873d6d789e0c3df8.png") center 43%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 76% 48%,transparent 0%,#0b0a0933 56%,#0b0a09a8 100%)}
+.hero-inner{position:relative;z-index:1;padding:90px 0 104px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700}.eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
+h1,h2,h3,p{margin-top:0}h1{font:500 clamp(4rem,10vw,8.2rem)/.88 Georgia,serif;letter-spacing:.11em;margin:26px 0 20px;text-shadow:0 12px 44px #000}h1 span{display:block;font-size:.25em;letter-spacing:.43em;color:var(--gold2);margin:26px 0 0 8px}
+.hero-copy{max-width:690px;font:1.22rem/1.7 Georgia,serif;color:#e6dac9}.hero-note{max-width:590px;color:#c6b9a8;font-size:.94rem;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border:1px solid #92744e;background:#211a14;color:var(--text);text-decoration:none;font-size:.76rem;font-weight:800;letter-spacing:.12em;transition:.2s;min-height:50px}.btn:hover{background:#34271c;border-color:var(--gold2);transform:translateY(-2px)}.btn-primary{background:linear-gradient(135deg,#82483a,#512820);border-color:#d1ad78;color:#fff4e2}.btn-primary:hover{background:linear-gradient(135deg,#9a5544,#69352b)}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:42px;color:#c1b39f;font-size:.68rem;letter-spacing:.16em}.hero-meta span:before{content:"✦";color:var(--gold);margin-right:9px}
+.section{padding:100px 0;border-bottom:1px solid var(--line)}.section-head{max-width:700px;margin-bottom:38px}.section-kicker{color:var(--gold);font-size:.68rem;letter-spacing:.25em;font-weight:800;text-transform:uppercase}.section h2{font:500 clamp(2.1rem,5vw,3.7rem)/1.1 Georgia,serif;margin:12px 0 16px}.section-intro{color:var(--muted);max-width:680px;line-height:1.85}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}.lore-panel{padding:30px;border:1px solid var(--line);background:linear-gradient(145deg,#1a1510,#100e0c);position:relative}.lore-panel:before{content:"";position:absolute;inset:10px;border:1px solid #b28d5b25;pointer-events:none}.lore-panel h3{font:1.55rem Georgia,serif;color:var(--gold2);margin-bottom:12px}.lore-panel p{color:var(--muted);font-size:.92rem;line-height:1.85;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature{padding:22px 20px;border:1px solid var(--line);background:#14110e}.feature-mark{color:var(--gold2);font:1.35rem Georgia,serif}.feature h3{font:1.12rem Georgia,serif;margin:12px 0 7px}.feature p{font-size:.8rem;color:var(--muted);line-height:1.7;margin:0}
+.download-band{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;padding:30px;border:1px solid #b8956266;background:linear-gradient(115deg,#211a13,#14110e)}.download-band h3{font:1.6rem Georgia,serif;margin:0 0 6px}.download-band p{color:var(--muted);margin:0;font-size:.88rem}.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}.platform{padding:28px;border:1px solid var(--line);background:linear-gradient(145deg,#191510,#100e0c)}.platform-top{display:flex;justify-content:space-between;align-items:center}.platform-icon{font-size:1.65rem;color:var(--gold2)}.platform-tag{font-size:.62rem;letter-spacing:.14em;color:var(--gold);border:1px solid #b8956244;padding:5px 8px}.platform h3{font:1.65rem Georgia,serif;margin:16px 0 6px}.platform p{color:var(--muted);font-size:.86rem;min-height:52px}.platform .btn{width:100%;margin-top:8px}.small-note{font-size:.73rem;color:#988d7e;margin-top:16px}
+.release-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.release-current,.release-history{border:1px solid var(--line);background:#14110e;padding:27px}.release-label{font-size:.65rem;letter-spacing:.2em;color:var(--gold);font-weight:800}.release-version{font:2.3rem Georgia,serif;margin:10px 0 4px}.release-date{font-size:.75rem;color:#988d7e}.release-state{color:var(--muted);font-size:.88rem;line-height:1.75;margin:18px 0}.release-assets{display:grid;gap:8px}.release-asset{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#201a14;border:1px solid #8f714b55;text-decoration:none;font-size:.8rem}.release-asset:hover{border-color:var(--gold2)}.release-asset span:last-child{color:var(--gold2);font-weight:800}
+.history-list{display:grid;gap:10px;margin-top:18px}.history-item{padding:14px 0;border-top:1px solid var(--line)}.history-item strong{font:1.1rem Georgia,serif}.history-item small{display:block;color:#9e9281;margin-top:3px}.history-item p{font-size:.78rem;color:var(--muted);margin:7px 0 0}.empty-state{padding:18px;border:1px dashed #8b714f66;color:var(--muted);font-size:.86rem;line-height:1.8}
+.update-list{display:grid;gap:14px}.update-card{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:22px;border:1px solid var(--line);background:#14110e}.update-date{font-size:.72rem;color:var(--gold);letter-spacing:.08em}.update-card h3{font:1.25rem Georgia,serif;margin:0 0 8px}.update-card p{font-size:.84rem;color:var(--muted);line-height:1.8;margin:0;white-space:pre-line}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:220px 220px;gap:14px}.gallery figure{margin:0;overflow:hidden;position:relative;border:1px solid var(--line);background:#17130f}.gallery figure:first-child{grid-row:span 2}.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gallery figure:hover img{transform:scale(1.04)}.gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:32px 18px 14px;background:linear-gradient(transparent,#080706e8);font:1rem Georgia,serif}
+.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.community-card{padding:24px;border:1px solid var(--line);background:#15120f}.community-card h3{font:1.15rem Georgia,serif;margin:10px 0}.community-card p{color:var(--muted);font-size:.82rem;line-height:1.7;margin:0}
+footer{padding:34px 0 42px;color:#948879;font-size:.72rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font:1.25rem Georgia,serif;letter-spacing:.2em;color:var(--gold2)}.footer-note{max-width:500px;text-align:right}
+#release-status{font-size:.75rem;color:#a99c8b;margin-top:12px}
+@media(max-width:900px){nav{gap:0}nav a{padding:9px 8px;font-size:.67rem}.hero{min-height:590px}.about-grid{gap:25px}.section{padding:78px 0}}
+@media(max-width:720px){header{height:66px}.wrap{width:min(var(--max),calc(100% - 30px))}.brand img{width:112px;height:42px}.menu-toggle{display:block}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:12px 15px 18px;background:#0e0c0a;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:12px 10px;font-size:.76rem}.nav-download{text-align:center;margin-top:6px}.hero{min-height:620px;background-position:58% center}.hero-inner{padding:80px 0}.hero-copy{font-size:1.08rem}.hero-note{font-size:.86rem}h1{font-size:clamp(3.6rem,17vw,6rem)}.hero-meta{gap:12px 20px;font-size:.61rem}.section{padding:68px 0}.about-grid,.release-layout{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.download-band{grid-template-columns:1fr}.platforms{grid-template-columns:1fr}.platform p{min-height:0}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px}.gallery figure:first-child{grid-row:span 2}.community-grid{grid-template-columns:1fr}.update-card{grid-template-columns:1fr;gap:8px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-note{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
- <a class="brand" href="./" aria-label="Veyrath ana sayfa"><img src="./assets/1796033142210.jpg" alt="Veyrath logosu"></a>
- <nav class="nav" aria-label="Ana menü">
-  <button id="controls" type="button">KONTROLLER</button><button id="install" type="button">ANA EKRANA EKLE</button><button id="fullscreen" type="button">TAM EKRAN</button>
- </nav>
-</header>
-<main id="stage">
- <iframe id="game" title="Veyrath oyun alanı" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen hidden></iframe><button id="fullscreen-exit" type="button">TAM EKRANDAN ÇIK</button>
- <section id="game-loading" class="game-loading" hidden role="status" aria-live="polite"><img class="loading-title-art" src="./assets/1000035656.png" alt="Veyrath yükleme ekranı arması"><div class="loading-kicker">BOZKIRIN YEMİNLERİ</div><div class="loading-subtitle">KADİM DÜNYA UYANIYOR</div><div class="loading-track"><span id="loading-progress"></span></div><div id="loading-status">Rünler ve yollar hazırlanıyor…</div><div id="loading-percent">0%</div><button id="loading-retry" type="button" hidden>YENİDEN DENE</button></section>
- <section id="welcome">
-  <div class="hero"><div class="hero-copy"><div class="kicker">Türk mitolojisinden ilhamla</div><h1>VEY RATH<span>BOZKIRIN YEMİNLERİ</span></h1><p class="lead">Gök tanık olsun. Yer seni korusun. Yeraltı yeminini duysun.</p><p class="sublead">Tengri, Umay ve Erlik’in kadim kudretleri arasında kendi yolunu seç. Bozkırın unutulmuş taşları seni bekliyor.</p><div class="actions"><button id="play" type="button">YOLCULUĞA BAŞLA</button></div><p class="hint">Üç ayrı savaşçı. Her birinin kendine ait silahları ve yolu var.</p></div>
-   <aside class="realm-card"><div class="card-kicker">SAVAŞÇINI SEÇ</div><h2>Yeminini hangi silahla vereceksin?</h2><div class="class-list"><div class="class-row"><div class="class-icon">♜</div><div><div class="class-name">Tank</div><div class="class-loadout">KILIÇ &amp; KALKAN</div></div></div><div class="class-row"><div class="class-icon">†</div><div><div class="class-name">Suikastçı</div><div class="class-loadout">ÇİFT HANÇER</div></div></div><div class="class-row"><div class="class-icon">✦</div><div><div class="class-name">Büyücü</div><div class="class-loadout">ASA &amp; KİTAP</div></div></div></div><div class="card-foot">TENGRİ&nbsp;&nbsp; • &nbsp;&nbsp;UMAY&nbsp;&nbsp; • &nbsp;&nbsp;ERLİK</div></aside>
-  </div>
- </section>
+<header><div class="wrap header-inner">
+<a class="brand" href="#home" aria-label="Veyrath ana sayfa"><img src="./assets/1796033142210.jpg" alt="Veyrath"></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+<nav id="mainNav" aria-label="Ana menü">
+<a href="#about">OYUN HAKKINDA</a><a href="#downloads">İNDİRME MERKEZİ</a><a href="#updates">GÜNCELLEMELER</a><a href="#media">MEDYA</a><a href="#community">TOPLULUK &amp; DESTEK</a><a class="nav-download" href="#downloads">İNDİR</a>
+</nav>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-inner">
+<div class="eyebrow">Özgün bir mitolojik aksiyon-macera</div>
+<h1>VEY RATH<span>BOZKIRIN YEMİNLERİ</span></h1>
+<p class="hero-copy">Gök tanık olsun. Yer seni korusun. Yeraltı yeminini duysun.</p>
+<p class="hero-note">Türk mitolojisinden ilham alan yepyeni bir evrende kendi kaderini yaz. Kadim güçler uyanırken bozkırın unutulmuş sırları seni çağırıyor.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#downloads">OYUNU KEŞFET&nbsp; ↓</a><a class="btn" href="#about">VEYRATH EVRENİ</a></div>
+<div class="hero-meta"><span>3D AKSİYON-MACERA</span><span>PC &amp; ANDROID</span><span>GELİŞTİRİLİYOR</span></div>
+</div></section>
+<section class="section" id="about"><div class="wrap">
+<div class="section-head"><div class="section-kicker">Oyun hakkında</div><h2>Bir yeminle başlayan yolculuk.</h2><p class="section-intro">Veyrath, mitolojik anlatıları birebir yeniden kurmak yerine onlardan ilham alarak kendi dünyasını, karakterlerini ve çatışmasını yaratır. Her keşif, seni kadim dengenin biraz daha derinine götürür.</p></div>
+<div class="about-grid"><div class="lore-panel"><h3>Üç kudret. Tek kader.</h3><p>Tengri'nin göğü, Umay'ın koruyucu nefesi ve Erlik'in yeraltı kudreti… Bu güçlerin izleri Veyrath'ın dünyasında yankılanır. Vereceğin kararlar, karşılaşacağın düşmanlar ve üstleneceğin yeminler yolculuğunun yönünü belirler. Bu evren, eski anlatılara saygı duyan ama kendi hikâyesini anlatan özgün bir mitolojidir.</p></div>
+<div class="feature-grid"><article class="feature"><div class="feature-mark">⚔</div><h3>Derin savaş sistemi</h3><p>Kılıç, yay, büyü ve kalkanla şekillenen aksiyon odaklı mücadele.</p></article><article class="feature"><div class="feature-mark">◈</div><h3>Keşfedilecek diyarlar</h3><p>Gizemler, kadim kalıntılar ve tehlikelerle dolu bir dünya.</p></article><article class="feature"><div class="feature-mark">✧</div><h3>Kadim güçler</h3><p>Gök, yer ve yeraltı kudretlerinin izini sür.</p></article><article class="feature"><div class="feature-mark">⌖</div><h3>Zorlu karşılaşmalar</h3><p>Farklı taktikler gerektiren düşmanlar ve büyük sınavlar.</p></article></div></div>
+</div></section>
+<section class="section" id="downloads"><div class="wrap">
+<div class="section-head"><div class="section-kicker">İndirme merkezi</div><h2>Yolculuğa kendi cihazında başla.</h2><p class="section-intro">Veyrath'ın resmî sürümleri burada yayımlanacak. Yeni bir sürüm çıktığında indirme bağlantıları ve sürüm notları otomatik olarak güncellenecek.</p></div>
+<div class="download-band"><div><h3 id="downloadVersion">Güncel sürüm kontrol ediliyor…</h3><p id="downloadSummary">Resmî yayın bilgileri yükleniyor.</p></div><a class="btn" href="https://github.com/soireeio/Veyrath-Web/releases" target="_blank" rel="noopener">TÜM SÜRÜMLER ↗</a></div>
+<div class="platforms"><article class="platform"><div class="platform-top"><div class="platform-icon">▣</div><span class="platform-tag">ANDROID</span></div><h3>Android</h3><p>Android telefon ve tabletler için APK paketi. Yeni sürümü indirip mevcut uygulamanın üzerine kurabilirsin.</p><a class="btn" id="androidDownload" href="https://github.com/soireeio/Veyrath-Web/releases" target="_blank" rel="noopener">YAYIN BEKLENİYOR</a><div class="small-note">APK yayımlandığında doğrudan indirme bağlantısı burada görünecek.</div></article>
+<article class="platform"><div class="platform-top"><div class="platform-icon">▱</div><span class="platform-tag">WINDOWS / PC</span></div><h3>Windows</h3><p>Bilgisayar sürümü ve gerekli oyun dosyaları resmî yayınla birlikte sunulacak.</p><a class="btn" id="windowsDownload" href="https://github.com/soireeio/Veyrath-Web/releases" target="_blank" rel="noopener">YAYIN BEKLENİYOR</a><div class="small-note">Windows paketi hazır olduğunda indirme bağlantısı etkinleşecek.</div></article></div>
+<div class="small-note">Güvenlik notu: Yalnızca bu sitede ve resmî sürüm kayıtlarında paylaşılan dosyaları indir.</div>
+</div></section>
+<section class="section" id="updates"><div class="wrap">
+<div class="section-head"><div class="section-kicker">Güncellemeler</div><h2>Her sürümün bir hikâyesi var.</h2><p class="section-intro">Yeni özellikler, denge değişiklikleri ve hata düzeltmeleri resmî yayın notlarından otomatik olarak listelenir.</p></div>
+<div class="release-layout"><article class="release-current"><div class="release-label">EN SON SÜRÜM</div><div class="release-version" id="latestVersion">Henüz yayın yok</div><div class="release-date" id="latestDate">Geliştirme süreci devam ediyor</div><p class="release-state" id="latestNotes">Veyrath'ın ilk herkese açık sürümü yayımlandığında sürüm bilgileri ve değişiklik notları burada görünecek.</p><div class="release-assets" id="latestAssets"></div></article>
+<article class="release-history"><div class="release-label">ÖNCEKİ SÜRÜMLER</div><h3 style="font:1.5rem Georgia,serif;margin:12px 0">Sürüm arşivi</h3><div class="history-list" id="releaseHistory"><div class="empty-state">Henüz yayımlanmış bir sürüm bulunmuyor. İlk sürüm çıktığında eski sürümler burada korunacak.</div></div></article></div>
+<div id="release-status" aria-live="polite">Yayın bilgileri kontrol ediliyor…</div>
+<div class="update-list" id="updateFeed" style="margin-top:24px"></div>
+</div></section>
+<section class="section" id="media"><div class="wrap">
+<div class="section-head"><div class="section-kicker">Medya galerisi</div><h2>Bozkırın izleri.</h2><p class="section-intro">Veyrath dünyasından görseller, konseptler ve geliştirme sürecinden seçkiler. Yeni medya içerikleri hazırlandıkça bu galeri genişleyecek.</p></div>
+<div class="gallery"><figure><img src="./assets/file_00000000d2f88246873d6d789e0c3df8.png" alt="Veyrath dünyasından atmosfer görseli" loading="lazy"><figcaption>Veyrath evreni</figcaption></figure><figure><img src="./assets/1796033156062.jpg" alt="Veyrath görsel çalışması" loading="lazy"><figcaption>Kadim dünyanın uyanışı</figcaption></figure><figure><img src="./assets/1000035656.png" alt="Veyrath arma ve başlık tasarımı" loading="lazy"><figcaption>Bozkırın yeminleri</figcaption></figure></div>
+</div></section>
+<section class="section" id="community"><div class="wrap">
+<div class="section-head"><div class="section-kicker">Topluluk ve destek</div><h2>Bu yolculuk birlikte büyüyecek.</h2><p class="section-intro">Veyrath'ın geliştirme sürecini takip et, duyuruları kaçırma ve karşılaştığın sorunları bize bildir.</p></div>
+<div class="community-grid"><article class="community-card"><div class="feature-mark">✦</div><h3>Duyurular</h3><p>Yeni sürümler, geliştirme günlükleri ve önemli proje haberleri bu resmî merkezde paylaşılacak.</p></article><article class="community-card"><div class="feature-mark">⌘</div><h3>Yardım merkezi</h3><p>Kurulum, güncelleme ve bilinen sorunlara yönelik destek içerikleri yayınlandıkça burada yer alacak.</p></article><article class="community-card"><div class="feature-mark">⚑</div><h3>Topluluk</h3><p>Resmî topluluk kanalları açıldığında bağlantıları bu bölümde bulabileceksin.</p></article></div>
+</div></section>
 </main>
-<footer class="footer"><span>VEY RATH&nbsp; / &nbsp;3D AKSİYON RPG</span><span>BOZKIRIN HAFIZASI UYANIYOR</span></footer>
-<section id="install-help" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="install-title"><div class="dialog-card"><h2 id="install-title">Veyrath'ı ana ekrana ekle</h2><p>Birkaç dokunuşla Veyrath'ı uygulama gibi açabilirsin.</p><ol id="install-steps"></ol><button id="close-install" type="button">ANLADIM</button></div></section>
-<section id="controls-help" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="controls-title"><div class="dialog-card"><h2 id="controls-title">Savaş alanı kontrolleri</h2><ol><li><b>WASD / yön tuşları</b> — hareket</li><li><b>Sol tık</b> — saldırı</li><li><b>Shift</b> — kaçınma</li><li><b>Q</b> — savunma</li><li><b>Fare / sağ ekran sürükleme</b> — kamera</li><li><b>1 / 2 / 3</b> — Gök, Yer, Yeraltı kudreti</li><li><b>F</b> — etkileşim; <b>Tab</b> — hedef kilidi</li><li><b>I / K / J / M</b> — envanter, üretim, görevler, harita</li><li><b>Esc</b> — duraklat</li></ol><p>Her savaşçının silahları sabittir; savaş sırasında silah değişimi yoktur.</p><button id="close-controls" type="button">KAPAT</button></div></section>
+<footer><div class="wrap footer-inner"><div><div class="footer-brand">VEY RATH</div><div>BOZKIRIN YEMİNLERİ</div></div><div class="footer-note">© <span id="year"></span> Veyrath. Tüm hakları saklıdır.<br>Türk mitolojisinden ilham alan özgün bir oyun evreni.</div></div></footer>
 <script>
-const frame=document.querySelector('#game'),welcome=document.querySelector('#welcome'),gameLoading=document.querySelector('#game-loading');
-const loadingProgress=document.querySelector('#loading-progress'),loadingStatus=document.querySelector('#loading-status'),loadingPercent=document.querySelector('#loading-percent'),loadingRetry=document.querySelector('#loading-retry');
-const installButton=document.querySelector('#install'),installHelp=document.querySelector('#install-help'),controlsHelp=document.querySelector('#controls-help'),installSteps=document.querySelector('#install-steps');
-const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;let installPrompt=null;
-window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||event.origin!==location.origin)return;const data=event.data||{};if(data.type==='veyrath:progress'){if(typeof data.value==='number'){loadingProgress.style.width=data.value+'%';loadingPercent.textContent=data.value+'%';}loadingStatus.textContent='DÜNYA HAZIRLANIYOR';}else if(data.type==='veyrath:ready'){loadingProgress.style.width='100%';loadingPercent.textContent='100%';loadingStatus.textContent='YOLCULUK BAŞLIYOR';gameLoading.hidden=true;}else if(data.type==='veyrath:error'){loadingStatus.textContent='YÜKLEME TAMAMLANAMADI';loadingPercent.textContent='';loadingRetry.hidden=false;}});
-loadingRetry.addEventListener('click',()=>{loadingRetry.hidden=true;loadingProgress.style.width='0';loadingPercent.textContent='0%';loadingStatus.textContent='Yeniden deneniyor…';frame.hidden=false;welcome.hidden=true;frame.src='./game/index.html';});
-function showInstallGuide(){const ua=navigator.userAgent;let steps;if(/iPhone|iPad|iPod/i.test(ua))steps=['Safari’de bu sayfayı aç.','Paylaş simgesine dokun.','“Ana Ekrana Ekle” seçeneğini seç ve eklemeyi onayla.'];else if(/Android/i.test(ua))steps=['Chrome’da sayfayı aç.','Sağ üstteki ⋮ menüsüne dokun.','“Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini seç.'];else steps=['Chrome veya Edge menüsünü aç.','“Veyrath’ı yükle” ya da adres çubuğundaki yükleme simgesini seç.'];installSteps.replaceChildren(...steps.map(step=>{const li=document.createElement('li');li.textContent=step;return li;}));installHelp.hidden=false;}
-if(isStandalone){installButton.textContent='YÜKLENDİ';installButton.disabled=true;}
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.textContent='UYGULAMAYI YÜKLE';});
-window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.textContent='YÜKLENDİ';installButton.disabled=true;});
-installButton.addEventListener('click',async()=>{if(!installPrompt){showInstallGuide();return;}const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome!=='accepted')installButton.textContent='ANA EKRANA EKLE';}catch(_){showInstallGuide();}});
-document.querySelector('#close-install').addEventListener('click',()=>installHelp.hidden=true);document.querySelector('#close-controls').addEventListener('click',()=>controlsHelp.hidden=true);document.querySelector('#controls').addEventListener('click',()=>controlsHelp.hidden=false);
-for(const dialog of [installHelp,controlsHelp])dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.hidden=true;});
-document.querySelector('#play').addEventListener('click',async()=>{const button=document.querySelector('#play');button.disabled=true;button.textContent='DÜNYA UYANIYOR…';loadingRetry.hidden=true;loadingProgress.style.width='0';loadingPercent.textContent='0%';loadingStatus.textContent='Rünler ve yollar hazırlanıyor…';try{const response=await fetch('./game/index.html',{method:'HEAD',cache:'no-store'});if(!response.ok)throw Error('export missing');frame.src='./game/index.html';frame.hidden=false;gameLoading.hidden=false;welcome.hidden=true;document.querySelector('.footer').hidden=true;}catch(_){button.disabled=false;button.textContent='YOLCULUĞA BAŞLA';frame.hidden=false;welcome.hidden=true;document.querySelector('.footer').hidden=true;gameLoading.hidden=false;loadingStatus.textContent='Oyun dosyalarına ulaşılamıyor.';loadingRetry.hidden=false;}});
-const fullscreenButton=document.querySelector('#fullscreen');
-async function toggleVeyrathFullscreen(){try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen({navigationUI:'hide'});}else if(document.exitFullscreen){await document.exitFullscreen();}}catch(error){console.warn('Tam ekran açılamadı:',error);}}
-fullscreenButton.addEventListener('click',toggleVeyrathFullscreen);document.querySelector('#fullscreen-exit').addEventListener('click',toggleVeyrathFullscreen);
-document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fullscreenButton.textContent=active?'TAM EKRANDAN ÇIK':'TAM EKRAN';});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(error=>console.warn('Veyrath çevrimdışı desteği:',error)));
+const RELEASES_URL='https://api.github.com/repos/soireeio/Veyrath-Web/releases?per_page=30';
+const RELEASE_PAGE='https://github.com/soireeio/Veyrath-Web/releases';
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+const nav=$('mainNav'),toggle=$('menuToggle');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+const sections=[...document.querySelectorAll('main section[id]')];
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){nav.querySelectorAll('a[href^="#"]').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>observer.observe(s));}
+function dateText(value){if(!value)return 'Tarih belirtilmedi';return new Intl.DateTimeFormat('tr-TR',{year:'numeric',month:'long',day:'numeric'}).format(new Date(value));}
+function assetKind(name){const n=name.toLowerCase();if(n.endsWith('.apk'))return 'android';if(n.endsWith('.exe')||n.endsWith('.msi')||n.endsWith('.zip'))return 'windows';return 'other';}
+function assetLink(asset){const a=document.createElement('a');a.className='release-asset';a.href=asset.browser_download_url;a.target='_blank';a.rel='noopener';const left=document.createElement('span');left.textContent=asset.name;const right=document.createElement('span');right.textContent='İNDİR ↓';a.append(left,right);return a;}
+function setPlatform(id,asset){const link=$(id);if(asset){link.href=asset.browser_download_url;link.textContent='ŞİMDİ İNDİR ↓';link.classList.add('btn-primary');link.setAttribute('download','');}else{link.href=RELEASE_PAGE;link.textContent='YAYIN BEKLENİYOR';link.classList.remove('btn-primary');}}
+function safeNotes(text){return (text||'Bu sürüm için henüz değişiklik notu eklenmemiş.').slice(0,4000);}
+async function loadReleases(){
+ try{
+  const response=await fetch(RELEASES_URL,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!response.ok)throw new Error('release api '+response.status);
+  const releases=(await response.json()).filter(r=>!r.draft).sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));
+  if(!releases.length){$('downloadVersion').textContent='İlk sürüm hazırlanıyor';$('downloadSummary').textContent='Henüz herkese açık bir oyun sürümü yayımlanmadı.';$('latestVersion').textContent='Henüz yayın yok';$('latestNotes').textContent='Veyrath geliştirme aşamasında. İlk resmî sürüm yayımlandığında güncel sürüm, indirme dosyaları ve değişiklik notları burada otomatik görünecek.';$('release-status').textContent='Sürüm servisi aktif · Şu anda yayımlanmış sürüm bulunmuyor.';setPlatform('androidDownload',null);setPlatform('windowsDownload',null);return;}
+  const latest=releases[0],assets=latest.assets||[],apk=assets.find(a=>assetKind(a.name)==='android'),pc=assets.find(a=>assetKind(a.name)==='windows');
+  $('downloadVersion').textContent='Güncel sürüm · '+latest.tag_name;$('downloadSummary').textContent='Yayın tarihi: '+dateText(latest.published_at||latest.created_at);$('latestVersion').textContent=latest.tag_name;$('latestDate').textContent=dateText(latest.published_at||latest.created_at);$('latestNotes').textContent=safeNotes(latest.body);$('latestAssets').replaceChildren(...assets.map(assetLink));setPlatform('androidDownload',apk);setPlatform('windowsDownload',pc);
+  if(!apk)$('androidDownload').textContent='APK DOSYASI BEKLENİYOR';if(!pc)$('windowsDownload').textContent='PC DOSYASI BEKLENİYOR';
+  const history=releases.slice(1);$('releaseHistory').replaceChildren();
+  if(!history.length){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='Şimdilik tek bir sürüm var. Yeni sürümler çıktıkça önceki sürümler bu arşivde kalacak.';$('releaseHistory').append(empty);}
+  history.forEach(r=>{const item=document.createElement('div');item.className='history-item';const title=document.createElement('strong');title.textContent=r.tag_name;const date=document.createElement('small');date.textContent=dateText(r.published_at||r.created_at);const note=document.createElement('p');note.textContent=safeNotes(r.body).slice(0,220);const link=document.createElement('a');link.href=r.html_url;link.target='_blank';link.rel='noopener';link.textContent='Sürümü görüntüle ↗';link.style.cssText='display:inline-block;margin-top:8px;color:#d8b77f;font-size:.75rem';item.append(title,date,note,link);$('releaseHistory').append(item);});
+  $('release-status').textContent=releases.length+' resmî sürüm kaydı bulundu.';
+  $('updateFeed').replaceChildren(...releases.slice(0,5).map(r=>{const card=document.createElement('article');card.className='update-card';const date=document.createElement('div');date.className='update-date';date.textContent=dateText(r.published_at||r.created_at);const content=document.createElement('div');const title=document.createElement('h3');title.textContent=r.name||r.tag_name;const body=document.createElement('p');body.textContent=safeNotes(r.body);content.append(title,body);card.append(date,content);return card;}));
+ }catch(error){$('release-status').textContent='Sürüm bilgisi şu anda alınamadı. İndirme arşivine doğrudan ulaşabilirsin.';$('downloadVersion').textContent='Sürüm bilgisi alınamadı';$('downloadSummary').textContent='Resmî yayın arşivini açarak sürümleri kontrol edebilirsin.';setPlatform('androidDownload',null);setPlatform('windowsDownload',null);console.warn('Veyrath release feed:',error);}
+}
+loadReleases();
 </script>
 </body>
 </html>
