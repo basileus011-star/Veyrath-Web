@@ -41,7 +41,11 @@ body.lightbox-open{overflow:hidden}
  .game-source-gallery figure,.game-source-gallery figure:first-child{grid-column:auto;min-height:0;aspect-ratio:16/10}
  .game-source-gallery img,.game-source-gallery figure:first-child img{min-height:0;height:100%;aspect-ratio:16/10}
 }
-@media(max-width:768px){
+@media(max-width:900px){
+ header{backdrop-filter:none}
+ .hero:before{animation:none;transform:none;filter:saturate(.78) contrast(1.08)}
+ .nav .language-toggle{min-height:44px}
+
  header{height:70px;min-height:70px}
  .head{height:70px;min-height:70px;padding:0;align-items:center;flex-direction:row;gap:12px;position:relative}
  .brand img{width:132px;height:54px}
