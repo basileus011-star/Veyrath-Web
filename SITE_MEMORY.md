@@ -30,6 +30,7 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Current page has references to assets under site/assets; preserve them unless replacements are verified.
 
 ## Change log
+- 2026-12-04: Aligned the combat overview in both languages with the planned sword, bow, shield and magic set, including combos, dodges and parries; removed the unsupported dual-dagger claim.
 
 - 2026-12-04: Expanded the story section using the established single-player arc and blessing progression; replaced generic combat archetypes with the established character identities Alp, Korkut Ata and Aybike. Added a five-question FAQ that clearly states development status, target platforms, no browser gameplay, no announced release date, and the current concept-art status.
 - 2026-12-04: Completed Turkish/English coverage across the main page, story, characters, mythology, FAQ, media, support and release-feed labels. The language switch now updates page metadata and dynamic release UI; storage access is guarded.
