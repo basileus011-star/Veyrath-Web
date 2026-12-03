@@ -1,0 +1,23 @@
+/* Veyrath site refresh: obsidian, bronze, silver and steppe green */
+:root{--obsidian:#080c0d;--bronze:#b88a50;--bronze-light:#e0c18a;--silver:#aebdc0;--steppe:#526e58}
+body{background-color:var(--obsidian)}
+header{border-bottom-color:#b88a5055}
+.nav .language-toggle{border:1px solid #aebdc077;background:#111a19;color:#d6e0dc;padding:9px 12px;min-width:48px;cursor:pointer;font-size:.68rem;letter-spacing:.12em}
+.hero:before{filter:saturate(.72) contrast(1.12)}
+.hero:after{background:radial-gradient(ellipse at 78% 45%,transparent 0%,#080c0d25 45%,#080c0dbb 100%),linear-gradient(90deg,transparent 65%,#080c0d77)}
+.section-kicker,.eyebrow{color:var(--bronze-light)}
+.panel,.myth-card,.character-card,.release-main,.history-item{border-color:#b88a5048}
+.panel{background:linear-gradient(145deg,#17201d,#0b1111 78%)}
+.panel:hover,.myth-card:hover{border-color:#d6bb8b}
+.myth-card.sky:before{background:radial-gradient(ellipse at 50% 25%,#aebdc055,transparent 42%),linear-gradient(145deg,#253b43,#101b20 58%,#080d10)}
+.myth-card.umay:before{background:radial-gradient(ellipse at 50% 25%,#a9b88a55,transparent 42%),linear-gradient(145deg,#344b38,#17251e 58%,#090f0d)}
+.myth-card.erlik:before{background:radial-gradient(ellipse at 50% 30%,#a66b5355,transparent 42%),linear-gradient(145deg,#392b29,#1a1718 58%,#090b0d)}
+.site-ornament{height:1px;background:linear-gradient(90deg,transparent,#b88a50aa,#aebdc077,transparent);margin:30px auto;max-width:780px}
+.lore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lore-card{position:relative;min-height:190px;padding:25px;border:1px solid #b88a5045;background:linear-gradient(145deg,#17201d,#0b1111)}
+.lore-card .rune{font-family:Georgia,serif;font-size:2rem;color:var(--bronze-light)}
+.lore-card h3{font:500 1.5rem Georgia,serif;color:#eadcc2;margin:12px 0 8px}
+.lore-card p{color:#b7b9ae;line-height:1.75;margin:0}
+#story,#bestiary{background:radial-gradient(ellipse at 80% 20%,#526e581c,transparent 42%),linear-gradient(180deg,#0b1111,#080c0d)}
+@media(max-width:850px){.lore-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.nav .language-toggle{padding:6px 9px}.lore-grid{grid-template-columns:1fr}}
