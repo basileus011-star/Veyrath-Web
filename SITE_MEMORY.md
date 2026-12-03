@@ -25,9 +25,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - GitHub repository metadata reports size 347011 KB (~339 MiB). This is repository storage size, not the bytes served to a website visitor.
 - wrangler.toml explicitly sets pages_build_output_dir = "./site"; therefore only the site directory is configured as the Pages output.
 - Recent history contains many repeated commits named "Publish Veyrath Web game build" on Dec 2–3. This is a strong lead that repeated game exports/binaries or other generated artifacts are inflating Git object history.
-- A definitive per-file and historical blob-size inventory has NOT yet been completed. Do not claim exact offending files or delete Git history without that audit.
+- A historical audit of the 10 latest "Publish Veyrath Web game build" commits found 10 distinct `game/index.pck` blobs. Each PCK is about 68,243,008 bytes (~65.1 MiB); the current `game/index.wasm` is 35,376,909 bytes (~33.7 MiB). These exports were committed repeatedly to the website repository and are the confirmed source of substantial Git history growth. The repository's 347,011 KB size is therefore consistent with multiple historical PCK versions, stored in Git's compressed pack format. The active Pages output remains only `site/`, so these root `game/` files are not part of the configured website output.
 - Do not rewrite Git history or delete build artifacts without owner approval and a backup. Prefer keeping generated game exports out of the web source repo and publishing game builds as release assets / external download artifacts.
 - Current page has references to assets under site/assets; preserve them unless replacements are verified.
 
 ## Change log
-- 2026-12-04: Added mythology/lore and story sections; added a Turkish/English switcher and refreshed the visual palette toward obsidian, bronze, silver and steppe green. Existing release feed and download logic retained. Deployment/live visual verification still pending.
+- 2026-12-04: Added mythology/lore and story sections; added a Turkish/English switcher and refreshed the visual palette toward obsidian, bronze, silver and steppe green. Fixed the missing locale script include and support-link translation. Deployment/live visual verification still pending.
+- 2026-12-04: Audited 10 recent game-publish commits; each introduced a distinct ~65.1 MiB PCK blob. Updated the game workflow to stop pushing browser exports into this website repository. Historical blobs remain in Git history; no history rewrite or destructive cleanup was performed.
