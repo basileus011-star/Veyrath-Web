@@ -30,5 +30,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Current page has references to assets under site/assets; preserve them unless replacements are verified.
 
 ## Change log
+
+- 2026-12-04: Expanded the story section using the established single-player arc and blessing progression; replaced generic combat archetypes with the established character identities Alp, Korkut Ata and Aybike. Added a five-question FAQ that clearly states development status, target platforms, no browser gameplay, no announced release date, and the current concept-art status.
+- 2026-12-04: Completed Turkish/English coverage across the main page, story, characters, mythology, FAQ, media, support and release-feed labels. The language switch now updates page metadata and dynamic release UI; storage access is guarded.
+- 2026-12-04: Added canonical and social preview metadata, VideoGame structured data, robots.txt, sitemap.xml and a branded 404 page. Added a skip link, visible keyboard focus, FAQ accordion styling, and gallery focus restoration. Release feed uses normal browser caching instead of forcing no-store requests.
 - 2026-12-04: Added mythology/lore and story sections; added a Turkish/English switcher and refreshed the visual palette toward obsidian, bronze, silver and steppe green. Fixed the missing locale script include and support-link translation. Deployment/live visual verification still pending.
 - 2026-12-04: Audited 10 recent game-publish commits; each introduced a distinct ~65.1 MiB PCK blob. Updated the game workflow to stop pushing browser exports into this website repository. Historical blobs remain in Git history; no history rewrite or destructive cleanup was performed.
